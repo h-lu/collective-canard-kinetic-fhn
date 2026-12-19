@@ -1,0 +1,93 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,graphicx,microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{21,74,109}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+ bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Collective canards in a kinetic FitzHugh--Nagumo population},
+ pdfsubject={Recovery variance, noise windows and orbital instability}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\xf}{x_{\rm f}}
+\newcommand{\yf}{y_{\rm f}}
+\newcommand{\af}{a_{\rm f}}
+\newcommand{\Rm}{R_{\rm m}}
+\newcommand{\Ds}{D_*}
+\newcommand{\W}{W_2}
+\newcommand{\bL}{\mathcal L}
+\newcommand{\bR}{\mathcal R}
+\newcommand{\bM}{\mathcal M}
+\newcommand{\bN}{\mathcal N}
+\newcommand{\bF}{\mathcal F}
+\newcommand{\bG}{\mathcal G}
+\newcommand{\bH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\st}{O_{\mathrm{Lip}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\iota}
+\newcommand{\pl}{\mathrm{pl}}
+\newcommand{\step}[2]{\par\noindent\textbf{Step #1. #2.}\enspace}
+\title[Collective canards in a kinetic population]{Collective canards in a kinetic FitzHugh--Nagumo population}
+\date{}
+\begin{document}
+\begin{abstract}
+How sensitive are collective oscillations to voltage noise when
+each isolated deterministic cell returns to rest? For strongly
+coupled FitzHugh--Nagumo cells with slow recovery, we construct a
+continuous branch of orbitally unstable periodic joint densities
+for the nonlinear Fokker--Planck equation. Noise and coupling act
+only on voltage.
+As diffusivity decreases along the branch, the peak-to-peak
+amplitude of the mean voltage increases strictly. As recovery slows,
+it vanishes at one end and approaches a positive value at the other.
+At each fixed positive excursion size, the law spends positive
+slow time near fast equilibria that are unstable at fixed recovery
+marginal. After an arbitrarily small common voltage shift, the
+distance to the orbit can grow exponentially along this arc.
+The diffusivity window has order $\eps(\Ds+\eps)$, where $\eps$
+is the recovery rate and $\Ds\ge0$ the limiting diffusivity.
+We compute the leading coefficient from recovery variance
+carried between excursions.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{frozen}
+\input{passages}
+\input{window}
+\input{repulsion}
+\input{velocities}
+\input{response}
+\input{lag}
+\input{matching}
+\appendix
+\input{sign}
+\input{example}
+\input{references}
+\section*{Declaration of AI use}
+OpenAI's GPT-6.3 Astra was used to assist with mathematical exploration,
+proof development and checking, manuscript drafting and editing, and
+the preparation and testing of the accompanying computational materials.
+The AI tool is not an author.
+
+\end{document}

@@ -1,0 +1,64 @@
+\section{A numerical example with error bounds}\label{sec:example}
+
+We evaluate \eqref{example} and both figures at $\Ds=0$,
+$b=127/256$, $K=128$. The proof of Theorem~\ref{thm:main} is
+independent of these computations.
+
+For Figure~\ref{fig:loop} we use $x=z-1$, $y=f(x)$ and integrate
+$\dd(\eps t)=\dd z/B_0(z)$ on the rise from $-L_0(R)$ to $R=3/2$.
+The return has constant $y$ and zero duration in limiting slow time.
+For Figure~\ref{fig:variance} we solve $J'=\Gamma_0$,
+$S'=\Gamma_0(\widehat Q-S)$ with $J=S=0$ at $-L_0(R)$.
+By \eqref{Tlim},
+\[
+ \widehat T(z)=S(z)+e^{-J(z)}\frac{S(R)}{1-e^{-J(R)}} .
+\]
+We use DOP853 with relative and absolute tolerances $5\cdot10^{-13}$
+and $2\cdot10^{-15}$. Panel~(b) uses $R=j/100$, $1\le j\le150$,
+and $\mathcal C(0)=0$.
+
+To bound one value independently of the plots, set $R=3/2$,
+$l=3(1-\sqrt5)/4=-L_0(R)$ and define
+\[
+ A=K-2z+z^2,\quad P=1-bz+bz^2/3,\quad H=A^2P,\quad N=4-2z .
+\]
+The integrating factor $U$ for \eqref{Tlim} and its source integral
+$V$ solve
+\[
+ H U'=NA(1+bA)U,\qquad H V'=NU,\qquad U(0)=1,\quad V(0)=0 .
+\]
+Since $U$ increases and $T_{R,0}(z)=(\tau_0(R)+V(z))/U(z)$,
+\begin{equation}\label{tauinterval}
+ \tau_0(R)=\frac{U(l)V(R)-U(R)V(l)}{U(R)-U(l)} .
+\end{equation}
+
+From zero towards each endpoint take steps of length $1/16$,
+shortening the last as needed. At each center $c$ start a local
+pair $(u,v)$ at $(1,0)$. For $(w,F)=(u,NA(1+bA))$ and $(v,N)$,
+coefficients in powers of $z-c$ satisfy
+\[
+ (n+1)H_0w_{n+1}=\sum_{j=0}^n F_j u_{n-j}
+                 -\sum_{j=1}^n H_j(n-j+1)w_{n-j+1}.
+\]
+Use exact rationals for $0\le n<52$, with missing polynomial
+coefficients zero. On the complex disc $|z-c|\le1/4$ we have
+$|A|\ge121$ and $|P|\ge5/8-(5/6)/4-1/96=13/32$
+by $-1\le c\le3/2$. Thus $|NA(1+bA)/H|<10$ and
+$|N/H|<1/700$. Integrating on segments yields
+$|u|\le e^{5/2}<16$, $|v|\le16/2800<1/100$.
+By the Cauchy coefficient bound the tails after degree $52$
+are at most $M/(3\cdot4^{52})$ with $M=16,1/100$, respectively.
+
+Round each interval operation outwards on the mesh $2^{-192}$,
+bracketing $\sqrt5$ by adjacent points via $\lfloor\sqrt{5\cdot2^{384}}\rfloor$.
+Evaluate by Horner's rule at the signed step and add the symmetric
+tail intervals. Update $(U,V)$ to $(Uu,V+Uv)$ using the old $U$.
+After 24 steps to $R$ and 15 to $l$, \eqref{tauinterval} and
+\eqref{Cexample} give
+\[
+ \begin{gathered}
+ 0.00012009313239545690<\tau_0(3/2)<0.00012009313239545691,\\
+ 0.0167585455661<\mathcal C(3/2)<0.0167585455662 .
+ \end{gathered}
+\]
+The error constant for finite $\eps$ in \eqref{sharp} remains unspecified.

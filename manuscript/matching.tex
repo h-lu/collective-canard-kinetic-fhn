@@ -1,0 +1,418 @@
+\section{Recovery variance and the drift needed at the fold}\label{sec:matching}
+
+The construction so far gives exact solutions with a fitted drift.
+To resolve how that drift changes with amplitude, we need one more
+order in the voltage average. We extract it by applying the Poisson
+equation \eqref{poisson} to mixed moments. We then integrate the
+variance around a return and the mean velocity across a neighborhood
+of the fold. Throughout this section $\st$ refers to fixed $D$ as
+in Definition~\ref{def:Lip}.
+
+\subsection{The first effect of recovery on voltage}
+Using \eqref{MN} at $x=\xf(D)+z$, define
+\begin{equation}\label{AC}
+ \begin{split}
+ k_H&=(\bR H)',\qquad d_H=1-\sigma\bM H,\qquad
+ A_D^1(z)=\pi_x(\bR H)/d_H,\\
+ C_D(z,T)&=A_D^1(z) B_D(z)+
+              (\bN k_H+T\bM k_H)/d_H .
+ \end{split}
+\end{equation}
+The prime in $k_H$ differentiates the test, and $\pi_x$ acts only
+on the measure. The denominator is bounded away from zero.
+The coefficients $A_D^1,C_D$ are smooth down to $D=0$ by
+Lemma~\ref{lem:semigroup} and reflection. Indeed $H,\bR H$ are
+unchanged by simultaneous reflection of $u,\sigma$, whereas
+$k_H$ and $\id$ change sign. Both $\bM,\bN$ change sign under
+reflection of the test and $\sigma$.
+
+\begin{lemma}\label{lem:coeff}
+On every excursion
+\begin{equation}\label{Tdot}
+ \dot T=\eps\bF_D(z,T)+\st\big(r(r+\omega)\omega\big).
+\end{equation}
+On the rise at $|z|\le E/2$, with $E$ the corresponding endpoint
+distance,
+\begin{equation}\label{ellhat}
+ \frac{\ell}{\eps}=A_D^1(z)(v-B_D(z))+C_D(z,T)+\st(\eps).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We need $\eta_2=\st(\omega)$, an improvement over
+\eqref{lagbounds}. Indeed an $O(r)$ remainder in \eqref{ellhat}
+could contribute at leading order when integrated against the
+derivative of a kernel of width $r$.
+
+First evaluate \eqref{hierarchy} at $j=2$ on $\bR\psi$, held fixed
+at the instant of evaluation. By \eqref{poisson},
+\[
+ \begin{split}
+ \eta_2\psi={}&\dot{\mathfrak m}_2\bR\psi+
+   \sigma\ell\mathfrak m_2(\bR\psi)'
+   +r\mathfrak m_3(\bR\psi)'\\
+ &-2r\nu(u\bR\psi)+2\eps b\mathfrak m_2\bR\psi
+   =r T_3\bM\psi+\st(\omega).
+ \end{split}
+\]
+Here $r\eta_3,r\nu=\st(\omega)$ by \eqref{lagbounds}. Testing at
+$\id$ and using $\pi\id=0$ gives
+\[
+ \dot T_3=-3\eps(b+g_D)T_3+\st(r\omega).
+\]
+This implies $T_3=\st(r)$ on the whole past. In fact by \eqref{times}
+each complete excursion gives integrated damping comparable to $R$
+and an absolute source integral bounded by $CrR$. By
+\eqref{compareclock} both integrals have the same difference bounds
+with an extra factor $\|\Delta\xi\|_\infty$, also for partial pieces
+as upper bounds. In integration from the past, a source separated
+by $j$ complete excursions has attenuation at most $C e^{-cjR}$.
+Its attenuation changes by at most
+$C(1+jR)e^{-cjR}\|\Delta\xi\|_\infty$ by the mean value theorem.
+Since $\sum_{j\ge0}(1+jR)e^{-cjR}\le C/R$ and $T_3$ is bounded,
+the claim follows. Thus $\eta_2=\st(\omega)$.
+
+Next, at $j=1$, \eqref{hierarchy} gives
+\begin{equation}\label{nuexp}
+ \begin{split}
+ \nu\psi={}&\dot\nu\bR\psi+\sigma\ell\nu(\bR\psi)'
+   +r\mathfrak m_2(\bR\psi)'-r\gamma(u\bR\psi)+\eps b\nu\bR\psi\\
+   ={}&r(\bN\psi+T\bM\psi)+\st((r+\omega)\omega)
+ \end{split}
+\end{equation}
+by \eqref{lagbounds} and the improvement for $\eta_2$. Taking
+$\psi=\id$ and using \eqref{gs} in $\dot T=2r\nu\id-2\eps bT$
+proves \eqref{Tdot}. Finally, \eqref{etaeq} at $j=0$ gives
+\[
+ \ell=\dot\eta_0\bR H+\sigma\ell\gamma k_H+
+                 r\nu k_H+p\pi_x(\bR H).
+\]
+On the indicated part of the rise, $\omega=\eps$, $\Omega\le C\eps^2$
+by \eqref{small} and \eqref{weights}. The first term is $\st(\eps^2)$, and replacing
+$\gamma$ by $\pi$ in the second costs the same. Substituting
+\eqref{nuexp} and $p=\eps v$, then dividing by $\eps d_H$, gives
+\eqref{ellhat}.
+\end{proof}
+
+Two identities isolate the dependence on $T$ and the sign of the
+coefficient of the velocity. We have
+\begin{equation}\label{single}
+ 1-D A_D^1=c_D/g_D^2,\qquad
+ C_D(z,T)= A_D^1 B_D-\frac{\pi(\psi_1\psi_1')}{\sigma g_D}
+                              +\tfrac12 g_D' T .
+\end{equation}
+To prove them at $D>0$, differentiate the density \eqref{gibbs} and
+the shifted test along $y=\Phi_D(x)$. By \eqref{gs},
+\[
+ \pi_x\psi=\frac{\pi(u\psi)/g_D-\pi\psi'}{\sigma},
+ \qquad g_D'=\frac{\pi u^3}{\sigma g_D}.
+\]
+Since $\bL\id=-\alpha\id+\sigma(H-h_0)$,
+$\sigma\bR H=\id+\alpha\psi_1$, whence $d_H=\alpha g_D$ and
+$\pi_x(\bR H)=\alpha(g_D-c_D/g_D)/D$. Substitution of
+$k_H=(1+\alpha\psi_1')/\sigma$ in \eqref{MN} and
+$-2\pi(u\psi_1')=\pi(u^2\bL\psi_1)=\pi u^3$ gives
+\eqref{single}. The identities extend by continuity. In particular
+$1-D A_D^1\ge1$.
+
+\subsection{The return from one rising crossing to the next}
+We now compare \eqref{Tdot} with \eqref{return}. The two rising
+pieces between crossings $i+1$ and $i$ have respective endpoint
+distances $E=R_{i+1},L_i$. On these pieces the slow time element
+is $E|\dd u|/v$. By \eqref{boundspeed},
+\begin{equation}\label{inv}
+ \left\|1/v-1/B_D(z)\right\|_{L^1(\dd u)}\le C(N^{-1}+r),
+\end{equation}
+and the $L^1$ norm of the difference of the signed integrands
+on two paths is bounded by the same quantity times
+$\|\Delta\xi\|_\infty$. Indeed both bounds follow by integrating
+$C(e^{-c_{\rm t}Nu}+r)/V_E$ using the log estimate for $v$.
+Replace $E$ by $E_*=R_{i+1}$ or $L_D(R_{i+1})$ and write
+$z_*=\sg E_*(1-u)$. By \eqref{left},
+$E/E_*-1=\st((1+\log N)/N)=\st(r)$.
+Thus both coefficients in the affine function
+\[
+ E\,\bF_D(z,T)/v-E_*\,\bF_D(z_*,T)/B_D(z_*)
+\]
+are $\st(rR)$ in $L^1(\dd u)$. In \eqref{Tdot} the remainder
+integrates to $\st(\eps R)$ on the rise since $\omega=\eps$.
+On the fall the whole change in $T$ is $\st(rR)$ by
+\eqref{times}, \eqref{compareclock}, boundedness of $\omega$ and
+$\eps(1+\log N)/R\le CrR$.
+
+Treat the errors evaluated on the solution as prescribed sources.
+The difference of the two affine propagation maps is $\st(rR)$
+in both coefficients. Indeed their linear coefficients before
+integration have $L^1$ bounds $\st(R)$, and the integrating factors
+are exponentials of partial integrals. Their differences due to the
+coefficient errors have the same $\st(rR)$ bound by the mean value
+formula. The input $\mathcal T_{i+1}$ is $\st(1)$ by \eqref{mom}.
+Using \eqref{return} proves \eqref{realreturn}.
+
+\subsection{Solvability across the fold}
+It remains to determine how the crossing variance enters $\lambda_i$.
+We retain a second term even in the planar part since $D$ can be of
+order $\eps$. With $B=B_D$ define
+\begin{equation}\label{planar}
+ \begin{split}
+ B_1(z)&=\frac{B(B'+b)-\lambda_{\pl}(D)}{\phi_D'(z)},\qquad
+ \lambda_{\pl,1}(D)=[(b+B')B_1+B B_1']_{z=0},\\
+ \bG_D(z,T)&=b C_D+B\,\partial_z C_D+\bF_D\,\partial_T C_D.
+ \end{split}
+\end{equation}
+The quotient is smooth at zero by \eqref{pl}. The two derivative
+terms in $\bG_D$ describe the simultaneous change in voltage and
+recovery variance. We will prove
+\begin{equation}\label{solv}
+ \lambda_i=\lambda_{\pl}(D)+\eps\lambda_{\pl,1}(D)
+                         -D\bG_D(0,\mathcal T_i)+\st(rD).
+\end{equation}
+We derive an integral identity, improve the speed twice, and then
+evaluate the surviving terms.
+
+\step{1}{An integrating factor on both sides}
+Suppress $i$ and set $I_q=[-q L_i,q R_i]$ for $0<q\le1/2$.
+On $I_{1/2}$ the estimates \eqref{boundspeed} and \eqref{Tdot}
+give
+\[
+ v-B=\st(r),\qquad T_z=\bF_D(z,T)/v+\st(\eps),\qquad
+ T-\mathcal T_i=\st(|z|),
+\]
+the last by integration from zero at corresponding positions. Put
+\[
+ \begin{gathered}
+ e=v-B-\eps B_1,\qquad m=1-D A_D^1,\qquad
+ \widehat\ell=\ell/\eps,\\
+ \widehat\ell=A_D^1(v-B)+C_D(z,T)+\varrho,\qquad
+ \varrho=\st(\eps)
+ \end{gathered}
+\]
+by \eqref{ellhat}. Since $\dot z=\eps v$, \eqref{acc} reads
+\[
+ (v-D\widehat\ell)_z=
+ \frac{\phi_D'}{\eps v}(v-B)+\frac{\lambda}{v}-b+
+                                      \frac{bD\widehat\ell}{v}.
+\]
+Subtracting $B+\eps B_1$ and using \eqref{planar} yields
+\begin{equation}\label{me}
+ \begin{split}
+ (m e)_z-\frac{\phi_D'}{\eps v}e
+  &=\frac{\lambda-\lambda_{\pl}(D)}{v}+F+D\varrho_z,\\
+ F&=\frac{-(v-B)(b+B')-\eps v B_1'+bD\widehat\ell}{v}\\
+   &\quad+D\frac{\dd}{\dd z}\big(C_D(z,T)+\eps A_D^1 B_1\big).
+ \end{split}
+\end{equation}
+We have $m\ge1$ by \eqref{single}. Define
+\[
+ W(z)=\exp\left(-\int_0^z
+             \frac{\phi_D'(s)}{\eps v(s)m(s)}\dd s\right).
+\]
+The speed match at zero allows integration over the entire interval,
+giving
+\begin{equation}\label{foldint}
+ \begin{split}
+ (\lambda-\lambda_{\pl}(D))\int_{I_q} W/v\dd z
+   &=[Wme]_{\partial I_q}-\int_{I_q} W F\dd z
+                            -D\int_{I_q}W\varrho_z\dd z .
+ \end{split}
+\end{equation}
+Brackets denote the value at the right end minus that at the left.
+Both halves contribute because $-\log W(z)\asymp z^2/\eps$.
+
+For later use take $z,t$ of the same sign with $|t|\ge|z|$.
+The negative log of $W(t)/W(z)$ is comparable to
+$(t^2-z^2)/\eps$. Its change at corresponding endpoints is bounded
+by $C\|\Delta\xi\|_\infty$ times that quantity, by
+\eqref{boundspeed} and smoothness of $\phi_D'/z,m$.
+Thus \eqref{expcomp} applies also to these ratios. Integrating
+outwards from $z$, the ratio and its change divided by
+$\|\Delta\xi\|_\infty$ have integral bounds
+\[
+ \frac{C\eps}{|z|+r}\quad\text{against }|\dd t|,\qquad
+ C\quad\text{against }|t|\eps^{-1}|\dd t|.
+\]
+Indeed the common majorant is $C\exp(-c(t^2-z^2)/\eps)$, and
+the Jacobian factors $E$ in the comparison have relative changes
+of order $\|\Delta\xi\|_\infty$. In particular for fixed $q$,
+$\int_{I_q} W/v\dd z\asymp r$ with changes bounded by
+$Cr\|\Delta\xi\|_\infty$, and $\int_{I_q} W|z|\dd z=\st(r^2)$.
+For the last integral in \eqref{foldint} integrate by parts.
+Since $W'=-\phi_D' W/(\eps v m)$, the result is $\st(\eps)$,
+including boundary terms. The same bound holds on an outward
+interval with the weight divided by its initial value.
+This is where the improvement $\eta_2=\st(\omega)$ matters.
+On the inner rise $\omega=\eps$, so the contribution of $r\eta_2$
+in \eqref{nuexp} to $\ell/\eps$ in \eqref{ellhat} is
+$\st(r^2\eps/\eps)=\st(\eps)$. Thus the error due to $\varrho$
+in \eqref{foldint} contributes to \eqref{realmatch} at the scale
+\[
+ \frac{D\int_{I_q}W\varrho_z\dd z}{\int_{I_q} W/v\dd z}
+      =\st(D\eps/r)=\st(rD).
+\]
+
+\step{2}{Improving the velocity}
+If $v-B=\st(h)$ on $I_q$ with $h\ge\eps$, then
+$F=\st(h+D)$ by \eqref{me} and the bound on $T_z$.
+The boundary term in \eqref{foldint} is $\st(e^{-cN})$.
+After division by $\int_{I_q} W/v\dd z$ we obtain
+$\lambda-\lambda_{\pl}(D)=\st(h+D)$. Integrating \eqref{me}
+from either outer endpoint to a point on the same side in $I_{q/2}$,
+using the ratio bounds from Step 1, gives
+\[
+ e=\st\big(r(h+D)+D\eps+e^{-cN}\big)\qquad\text{on }I_{q/2}.
+\]
+Starting with $q=1/2$, $h=r$ yields $v-B=\st(D+\eps)$.
+Repeating with $q=1/4$, $h=D+\eps$, and using $D\ge\kappa\eps$,
+gives
+\begin{equation}\label{improved}
+ v-B=\eps B_1+\st(rD)\qquad\text{on }I_{1/8}.
+\end{equation}
+
+\step{3}{The retained coefficients}
+On $I_{1/8}$, \eqref{me} and \eqref{improved} give
+\[
+ vF=-\eps\big((b+B')B_1+B B_1'\big)
+            +D\bG_D(z,T)+\st(rD).
+\]
+Here $v T_z=\bF_D+\st(\eps)$ and replacing $v,\widehat\ell$
+by $B,C_D$ in terms already multiplied by $D$ costs $\st(rD)$
+since $v-B=\st(r)$. Evaluating the smooth retained terms at
+$0,\mathcal T_i$ costs $\st(D|z|)$ by Step 1 and $\eps\le D/\kappa$.
+The resulting error after integration and division in
+\eqref{foldint} is $\st(rD)$. Together with the bound on the
+integral of $W\varrho_z$ in Step 1 and the exponentially small
+boundary term, this proves \eqref{solv}.
+
+By \eqref{single} and \eqref{Gamma}, $\bG_D$ is affine in $T$ and
+\[
+ 2\partial_T\bG_D=B_D g_D''-(b+2g_D)g_D'.
+\]
+We have $g_D'=\phi_D''g_D^2$, $g_D(0)=1/K$ and
+$B_D(0)=1/\phi_D''(0)$. The cubic terms in $g_D$ therefore cancel
+at zero. Expanding $Q_D/\phi_D'$ gives
+$B_D'(0)=-b/2-\phi_D'''(0)/(2\phi_D''(0)^2)$, whence
+\begin{equation}\label{chi}
+ \partial_T\bG_D(0,T)=\frac1{2K^2}
+ \left(\frac{\phi_D'''(0)}{\phi_D''(0)}-b\phi_D''(0)\right)
+ =-\chi_D .
+\end{equation}
+Consequently \eqref{solv} is \eqref{realmatch} with
+\begin{equation}\label{Lambda}
+ \Lambda(D,\eps)=\lambda_{\pl}(D)+\eps\lambda_{\pl,1}(D)-D\bG_D(0,0).
+\end{equation}
+This completes the proof of Proposition~\ref{prop:history}.
+
+\subsection{Locating the window to within its width}
+The term $\eps\lambda_{\pl,1}$ in \eqref{Lambda} shifts the
+diffusivity by order at most $\eps^2$. At $a=a_0$ even this order
+matters for locating the narrow window. Define a reference diffusivity $D_{\rm c}$
+by the small root of
+\[
+ \af(D_{\rm c})-a
+ =\eps[\Lambda(D_{\rm c},\eps)
+            +D_{\rm c}\chi_{D_{\rm c}}\tau_{D_{\rm c}}(0)] .
+\]
+The derivative of the left side minus the right is bounded away
+from zero by \eqref{af} and smoothness, and the bracket is positive
+near zero. As in \eqref{Dlocation},
+$D_{\rm c}=D_{\rm s}+O(\eps D_{\rm s})$.
+Subtracting this equation at $D_{\rm c}$ from the corresponding
+one at $D_\eps(R)$ using \eqref{periodic}, we find
+\begin{equation}\label{center}
+ D_\eps(R)=D_{\rm c}+\eps D_{\rm s}\frac{\chi_{\Ds}}{\af'(\Ds)}
+              [\tau_{\Ds}(R)-\tau_{\Ds}(0)]+O(\eps r D_{\rm s}) .
+\end{equation}
+Indeed the divided difference of the smooth reference equation
+is $\af'(\Ds)+O(\eps)$ and changing $D_\eps(R)$ to $\Ds$ in the
+smooth coefficients costs $O(\eps)$ there. The error is smaller
+than the shift even at $R=R_{\min}$ by \eqref{small} and
+\eqref{taudiff}.
+The reference value is defined by the expansion. Its identification
+with any dynamical bifurcation would require further analysis.
+
+
+\subsection{What a Gaussian approximation predicts}\label{sec:gaussian}
+The distinction between location and width also matters for moment
+approximations. To see which coefficients they can recover,
+we apply the Gaussian closure used in \cite[(4)]{Franovic} to
+\eqref{sde}, retaining the damping $-b\eps Y$ and noise only in
+voltage. The following comparison is formal.
+
+For $D,\eps>0$ put
+\[
+ s=\frac{\Var X}{D},\qquad j=\frac{\E[(X-x)(Y-y)]}{\eps D},
+ \qquad T=\frac{\Var Y}{\eps D}.
+\]
+In the moment equations we set third centered moments to zero
+and replace fourth centered moments by Gaussian pairings.
+For instance, $\E[(X-x)^3(Y-y)]$ becomes $3D s\,\eps D j$.
+With $\alpha=k+x^2$ this gives
+\begin{equation}\label{gauss}
+ \begin{aligned}
+ \dot x&=f(x)-y-Dxs,& \dot y&=\eps(x+a-by),\\
+ \dot s&=2[1-(\alpha+Ds)s-\eps j],&
+ \dot T&=2\eps(j-bT),\\
+ \dot j&=s-T-(\alpha+Ds+\eps b)j .
+ \end{aligned}
+\end{equation}
+On a slow rise with $v=\dot x/\eps$, write
+$s=s_G(x)+\eps s_1+\cdots$ and $j=j_0+\cdots$. At leading order
+\[
+ (\alpha+Ds_G)s_G=1,\qquad s_G>0,\qquad
+ j_0=s_G(s_G-T).
+\]
+Hence the frozen curve $\Phi_G=f-Dx s_G$ agrees with
+\eqref{Phi} through order $D$, including the fold derivative
+$\beta$ in \eqref{af}. As $D\to0$ we have $s_G\to g_0$ at
+$x=-1+z$ and the limiting drift of $T$ in slow time is
+$2[g_0^2-(b+g_0)T]$. With unchanged $T$ across the fast fall
+this gives the same return problem \eqref{Tlim} at $D=0$.
+
+The order-$\eps$ terms in the $s$ equation of \eqref{gauss} give
+\[
+ -x s_1=\frac{x}{\alpha+2Ds_G}
+            \left(\frac{s_G'v}{2}+s_G(s_G-T)\right).
+\]
+Indeed $\dot x=\Phi_G-y+\eps D(-xs_1)+\cdots$, so $-xs_1$
+plays the role of $\ell/\eps$. At fixed $x,v$ its coefficient of
+$T$ is $-xs_G/(\alpha+2Ds_G)=s_G'/2$ by implicit differentiation.
+At $D=0$, substituting $v=B_0$ gives the same $T$ coefficient
+$g_0'/2$ as in \eqref{single}. With the same limiting drift of $T$,
+the calculation of $-\partial_T\bG_D$ in \eqref{planar},
+\eqref{chi} therefore gives
+\[
+ \tfrac12[(b+2g_0)g_0'-B_0g_0'']_{z=0}
+       =(b+1/2)/K^2=\chi_0 .
+\]
+The planar term is still $\lambda_{\pl}(0)=\lambda_{\rm c}$.
+Thus at $a=a_0$ the formal balance is $\beta D\sim
+\eps\lambda_{\rm c}$. Comparing fold variances $\tau_0(0)$
+and $\tau_0(R)$ gives the predicted difference in diffusivities
+\[
+ \frac{\eps D\chi_0}{\beta}\,[\tau_0(0)-\tau_0(R)]
+ \sim \eps^2\mathcal C(R),\qquad R>0,
+\]
+with precisely the coefficient in \eqref{Cexample}, \eqref{example}.
+
+Near $x=-1$ the frozen curves already differ at order $D^2$,
+the scale of the width here. At fixed $x$ the derivative at
+$\sigma=0$ of the log density in \eqref{tilt} is
+$x(u/\alpha-u^3/3)$, since $h=-\sigma h_0$. Gaussian moments
+and reflection give
+$\pi u^3=-2\sigma x/\alpha^3+O(\sigma^3)$. Using
+$1=\alpha\pi u^2+\sigma x\pi u^3+D\pi u^4/3$ from stationarity
+and $\pi u^4=3/\alpha^2+O(D)$ gives
+\[
+ \pi u^2=\alpha^{-1}+D(2x^2/\alpha^4-1/\alpha^3)+O(D^2).
+\]
+Since $s_G=\alpha^{-1}-D/\alpha^3+O(D^2)$, \eqref{H} and
+\eqref{Phi} yield
+\begin{equation}\label{phi-gap}
+ \Phi_D(x)-\Phi_G(x)
+  =D^2\frac{2x(\alpha-3x^2)}{3\alpha^4}+O(D^3).
+\end{equation}
+Agreement of the formal width coefficients gives neither a
+periodic solution of \eqref{gauss} nor an estimate of the distance
+between two branches. For the law we used the error bounds for
+differences in \eqref{realreturn} and \eqref{realmatch} to prove
+both the two-point estimate and orbital instability.

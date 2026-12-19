@@ -1,0 +1,321 @@
+\section{Rest and the stationary voltage curve}\label{sec:frozen}
+
+The two reference problems have different roles. Removing noise and
+coupling tells us what each cell would do on its own. Freezing recovery
+while keeping the noise and coupling tells us where the population can
+move slowly. We first settle the isolated problem, then specify the
+flow of laws and compute the stationary curve and its response to noise.
+
+\subsection{Excursions of one cell}
+A stable equilibrium need not exclude a second attractor. Here a
+comparison of the two sides of a possible cycle excludes every
+periodic orbit.
+
+\begin{lemma}\label{lem:rest}
+Let $0<b<1/2$, $a\ge a_0$ sufficiently close to $a_0$ and
+$\eps>0$. Every trajectory of \eqref{sde} with $D=K=0$ tends to
+the unique rest state. Write $-p$ for its voltage. For small $\eps$
+a voltage displacement $\max(4r,6(p^2-1))$ to the right from rest
+suffices to reach $X=0$ before returning.
+\end{lemma}
+
+\begin{proof}
+Since $(X-bf(X))'\ge1-b$, the sole equilibrium has $p\ge1$,
+with equality at $a_0$. It is a sink by the trace and determinant
+test. The derivative
+\[
+ \tfrac12\frac{\dd}{\dd t}(X^2+Y^2/\eps)=X^2-X^4/3+aY-bY^2
+\]
+is negative outside a compact set. Write $\xi=X+p$, $d=p^2-1$,
+$\varphi(\xi)=-d\xi+p\xi^2-\xi^3/3$. On eliminating $Y$ we obtain
+\[
+ \ddot\xi+F'(\xi)\dot\xi+\eps q(\xi)=0,\quad
+ F(\xi)=b\eps\xi-\varphi(\xi),\quad q(\xi)=\xi-b\varphi(\xi).
+\]
+As $q'>0$, we can pair $u_+, -u_-$ with $u_\pm>0$ at equal values
+of $G(\xi)=\int_0^\xi q(s)\dd s$. Subtracting the two values gives
+\[
+ \left(1+bd+\frac b6(u_+^2+u_-^2)\right)(u_+^2-u_-^2)
+       =\frac{2bp}{3}(u_+^3+u_-^3).
+\]
+For $a$ close enough to $a_0$ we have $2bp^2<1+bd$. Hence
+$\varphi(u_+)-\varphi(-u_-)<0$ and $F(u_+)>F(-u_-)$.
+
+To apply this strict inequality, use $u=\operatorname{sgn}(\xi)
+\sqrt{2G(\xi)}$, $v=\dot\xi+F(\xi)$ and $\dd s/\dd t=q(\xi)/u>0$
+with the continuous extension at zero. Then
+\[
+ \frac{\dd u}{\dd s}=v-F(\xi(u)),\qquad
+ \frac{\dd v}{\dd s}=-\eps u .
+\]
+A nonconstant cycle must cross $u=0$ in both directions. Each ray
+of that axis has a single crossing direction, so simplicity of the
+curve gives one crossing on each ray. Between their heights
+$v_1<0<v_2$ the halves are graphs $h_\pm(v)=u^2/2$ for $\pm u>0$.
+They vanish at both ends and satisfy
+\[
+ \eps h_\pm'=F(\xi(\pm\sqrt{2h_\pm}))-v .
+\]
+Thus $H=h_+-h_-$ would solve $\eps H'=A(v)H+B(v)$ with
+$B=F(\xi(\sqrt{2h_-}))-F(\xi(-\sqrt{2h_-}))>0$ inside.
+The divided difference $A$ of $h\mapsto F(\xi(\sqrt{2h}))$ is
+integrable, being bounded by $C/(\sqrt{h_+}+\sqrt{h_-})$ with
+$h_\pm$ vanishing linearly at either end. An integrating factor
+contradicts $H(v_1)=H(v_2)=0$. By the planar Poincar\'e--Bendixson
+theorem \cite[Lemma 5.16]{Brendle}, a nonempty bounded omega limit
+set free of equilibria here would contain a periodic orbit.
+Consequently every trajectory accumulates at the sink and converges.
+
+Finally start at $\xi_0=\max(4r,6d)<p$ and $w=Y-f(-p)=0$.
+While $\xi_0\le\xi\le p$ and $w\le\xi^2/3$,
+$\dot\xi=\varphi(\xi)-w\ge\xi^2/6$. At $w=\xi^2/3$,
+$\dot w\le\eps\xi<\xi^3/9\le 2\xi\dot\xi/3$.
+Hence the solution reaches $\xi=p$.
+\end{proof}
+
+The same convergence test shows why the first-order average can give
+a different prediction. Let $c=1-D/K>0$. The left fold of
+\eqref{averaged} is $(-\sqrt c,-2c^{3/2}/3)$, so its recovery
+drift vanishes there at
+\[
+ \bar a_{\rm f}(D)=\sqrt c-(2b/3)c^{3/2},\qquad
+ \bar a_{\rm f}'(D)=(bc-1/2)/(K\sqrt c)<0
+\]
+for $0\le D<K$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:contrast}]
+Use $x=\sqrt c\,X$, $y=c^{3/2}Y$ and time $ct$ in
+\eqref{averaged}. This gives an isolated cell with parameters
+$\widetilde b=bc$, $\widetilde a=a/\sqrt c$ and
+$\widetilde\eps=\eps/c^2$. As $a\ge a_0\ge\bar a_{\rm f}(D)$,
+we have $\widetilde a\ge1-2\widetilde b/3$.
+For $D$ and $a-a_0$ sufficiently small, Lemma~\ref{lem:rest}
+applies uniformly. Indeed the strict inequality $2bp^2<1+bd$
+in its proof persists near $b$ and $p=1$. We may take $D$ this
+small throughout the branch by reducing $\eta,\eps_0$ in
+Theorem~\ref{thm:main}, in view of \eqref{size} and \eqref{af}.
+\end{proof}
+
+\subsection{The evolution of laws}
+We will construct solutions of \eqref{sde} on intervals extending
+indefinitely into the past. To use these solutions for stability,
+we need the forward evolution from any nearby law.
+
+\begin{lemma}\label{lem:flow}
+For $\eps,D\ge0$ the process \eqref{sde} defines the unique flow of
+solutions of \eqref{fp} in the class specified in
+Section~\ref{sec:intro}. On a bounded time interval the flow is
+Lipschitz in $\W$. More precisely, if $Z_j=(X_j,Y_j)$ are solutions
+driven by the same Brownian motion with noise coefficients
+$\sqrt2\,\sigma_j$ and otherwise identical parameters, then
+\begin{equation}\label{sync}
+ \sup_{0\le t\le T}\E|Z_1(t)-Z_2(t)|^2
+ \le C_T\big(\E|Z_1(0)-Z_2(0)|^2+|\sigma_1-\sigma_2|^2\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For continuous prescribed $x(t)$ the drift is locally Lipschitz and
+its Jacobian has symmetric part bounded above. Localization and
+It\^o's formula for $X^2+Y^2$ give nonexplosion and bounded second
+moments on compact time intervals, with $\int_0^t\E X^4\dd s<\infty$.
+The same argument for powers preserves finite higher moments.
+The paths are continuous in $L^2$ by truncation of the initial data
+and the one-sided Lipschitz bound. With equal initial states and the
+same noise, the distance at two inputs is at most
+$K\int_0^t e^{C(t-s)}|x_1(s)-x_2(s)|\dd s$. Thus $x\mapsto \E X$
+contracts on short intervals of fixed length. Iteration gives the
+self-consistent solution. For the coupled solutions It\^o's formula
+and the upper bound on the symmetric part give, for almost every $t$,
+\[
+ \frac12\frac{\dd}{\dd t}\E|\Delta Z|^2
+ \le C\E|\Delta Z|^2+K|\E\Delta X|^2+|\Delta\sigma|^2.
+\]
+Since the voltage fourth moment is integrable in time, Gronwall's
+inequality applies from time zero and gives \eqref{sync}. Taking
+the infimum over initial couplings gives the flow estimate in $\W$.
+It\^o's formula on compactly supported smooth tests gives \eqref{fp}.
+
+Conversely, prescribe the mean of a distributional solution and denote
+the linear generator by $\mathcal A_s$ and the process started from
+$\xi$ at time $s$ by $Z^{s,\xi}$. For $\psi\in C^\infty_c(\R^2)$ set
+$u(s,\xi)=\E\psi(Z_T^{s,\xi})$. We have
+\begin{equation}\label{dual}
+ (\partial_s+\mathcal A_s)u=0,\qquad
+ |u|+|\nabla u|\le C_T,\qquad
+ |\nabla^2u|\le C_T(1+|\xi|).
+\end{equation}
+Indeed, subtracting the additive Brownian input gives a random
+ordinary equation. Its first variation is bounded by $e^{CT}$.
+The second has a source bounded by $C_T|Z^{s,\xi}|$ since
+$f''(X)=-2X$. The moment estimates justify differentiation in
+expectation and continuity of these derivatives by local uniform
+integrability. Applying It\^o's formula to $u(s+h,\cdot)$ in the
+identity $u(s,\xi)=\E u(s+h,Z_{s+h}^{s,\xi})$ gives the right time
+derivative in \eqref{dual}. Starting at $s-h$ gives the left one.
+Here the generator terms have at most cubic growth and a deterministic
+start gives moments of every order.
+
+We can now test the distributional equation against $u$ times a smooth
+cutoff on $|\xi|\le2n$ equal to one for $|\xi|\le n$, by smooth
+approximation and continuity at the time endpoints. Only terms
+differentiating the cutoff survive. They are bounded by
+$C_T(1+|\xi|^2)\mathbf1_{\{|\xi|\ge n\}}$ since the first two
+cutoff derivatives cost $O(n^{-1})$ and $O(n^{-2})$.
+Dominated convergence gives
+$\int\psi\dd\mu_T=\int u(0,\cdot)\dd\mu_0$. The prescribed mean
+therefore solves the unique fixed point equation.
+\end{proof}
+
+\subsection{A moving minimum}
+With the voltage input $x$ and recovery $y$ fixed, the drift is
+$-kv-v^3/3+Kx-y$. Its derivative is at most $-k$, so two solutions
+driven by the same Brownian motion approach one another at rate at
+least $k$. The zero-flux density \eqref{gibbs} is therefore the
+unique stationary law. To impose its mean, substitute $v=x+\sigma u$
+and use a tilt $h=(f(x)-y)/\sigma$. The density in $u$ becomes
+proportional to
+\begin{equation}\label{tilt}
+ \exp\big(-\alpha u^2/2-\sigma xu^3/3-\sigma^2 u^4/12+hu\big),
+ \qquad \alpha=k+x^2 .
+\end{equation}
+The negative log density has second derivative $k+(x+\sigma u)^2$.
+Consequently all polynomial moments and their derivatives have
+Gaussian majorants on compact parameter sets, also for signed
+$\sigma$. At $\sigma=0$, $h=0$ gives mean zero. The derivative of
+the mean with respect to $h$ is the positive variance. For $|x|\le4$
+and small $|\sigma|$ there is a unique smooth tilt giving mean zero.
+Denote the resulting probability measure by $\pi=\pi_{x,\sigma}$
+and its integral of a test $\psi$ by $\pi\psi$.
+
+Set
+\begin{equation}\label{H}
+ H(u)=-xu^2-\sigma u^3/3,\qquad h_0=\pi H,\qquad
+ A(u)=-\alpha u+\sigma(H(u)-h_0).
+\end{equation}
+The expected drift vanishes, so $h=-\sigma h_0$ and $A$ is precisely
+the drift in $u$. Reflection of $u$ under $\sigma\mapsto-\sigma$
+gives evenness of $h_0$. Even smooth functions of $\sigma$ are smooth
+in $D\ge0$ up to zero, since $\partial_\sigma h_0/\sigma=
+\int_0^1\partial_{\sigma\sigma}h_0(x,t\sigma)\dd t$ and this argument
+iterates. With all fixed orders of $x$ derivatives,
+\begin{equation}\label{Phi}
+ \Phi_D(x)=f(x)+D h_0=f(x)-D\frac{x}{k+x^2}+O(D^2).
+\end{equation}
+The minimum near $-1$ is simple, with $\xf'(0)=1/(2K)-1/K^2$ and
+$\yf'(0)=1/K$. This proves \eqref{af} and the local existence and
+uniqueness of $\Ds$.
+
+Use coordinates and functions
+\begin{equation}\label{BQ}
+ \begin{gathered}
+ z=x-\xf(D),\quad n=y-\yf(D),\quad
+ \phi_D(z)=\Phi_D(\xf(D)+z)-\yf(D),\\
+ Q_D(z)=z-b\phi_D(z),\qquad B_D(z)=Q_D(z)/\phi_D'(z).
+ \end{gathered}
+\end{equation}
+Formally, on $n=\phi_D(z)$ at $a=\af(D)$ we have
+$\phi_D'(z)\dot z=\eps Q_D(z)$, so $B_D$ is the predicted
+velocity in slow time. At zero noise,
+\begin{equation}\label{cubic}
+ \phi_0(z)=z^2-z^3/3,\qquad
+ B_0(z)=\frac{1-bz+bz^2/3}{2-z}.
+\end{equation}
+Fix $\Rm<R_{\rm b}<2$. For small $D$ and $-1.1\le z\le R_{\rm b}$,
+$Q_D/z$, $\phi_D'/z$ and $B_D$ extend smoothly with positive
+upper and lower bounds, and $B_D(0)=1/\phi_D''(0)$.
+Equation~\eqref{equalheight} has a unique solution with
+$0<L_D(R)<1$ for $0<R\le R_{\rm b}$. Indeed $L_0(R_{\rm b})<1$
+and $\partial_R L_D=-\phi_D'(R)/\phi_D'(-L_D)>0$. At zero,
+division of $\phi_D(-L_D)=\phi_D(R)$ by $R^2$ gives a smooth
+equation for $L_D/R$ with simple root one at $R=0$.
+Thus $L_D/R$ is smooth and $\partial_R L_D\asymp1$ up to zero.
+
+\subsection{The variance and correlation of frozen voltage}
+Two quantities from the scalar diffusion will enter the slow equation.
+Let $U_t^u$ be the solution starting at $u$ with drift $A$ and noise
+coefficient $\sqrt2$. With $U_0$ distributed as $\pi$, define
+\begin{equation}\label{gc}
+ g_D(z)=\pi u^2,\qquad c_D(z)=\int_0^\infty \E[U_0 U_t]\dd t,
+ \qquad x=\xf(D)+z .
+\end{equation}
+The covariance decays exponentially by synchronous contraction.
+At $D=0$ the process is linear, so $g_0=1/(k+x^2)$ and $c_0=g_0^2$.
+
+Here is a convenient way to compute both coefficients and the
+corrections used later. Write $\bL\psi=\psi''+A\psi'$,
+$P_t\psi(u)=\E\psi(U_t^u)$ and $C_t\psi=P_t\psi-\pi\psi$,
+at fixed $x,\sigma$. Tests are smooth with polynomial bounds on
+each derivative, allowing the degree to depend on the derivative.
+
+\begin{lemma}\label{lem:semigroup}
+Each fixed mixed derivative in $u,x,\sigma,t$ of $C_t\psi(u)$
+is bounded by $C(1+|u|^m)e^{-105t}$ for some $C,m$, uniformly
+on the parameter sets above. Only finitely many polynomial bounds
+on the test are needed at each order. Hence
+\begin{equation}\label{poisson}
+ \bR\psi=-\int_0^\infty C_t\psi\dd t,\qquad
+ \bL\bR\psi=\psi-\pi\psi,\qquad \pi\bR\psi=0
+\end{equation}
+defines a smooth function with polynomial bounds on all derivatives.
+Parameters in tests may also vary smoothly with the same bounds.
+\end{lemma}
+
+\begin{proof}
+It\^o's formula and $u A(u)\le-ku^2+C|u|$ give
+$\|U_t^u\|_p\le C_p(1+|u|)$ for finite $p\ge2$. On finite intervals
+one can differentiate the random ordinary equation for
+$U_t^u-\sqrt2 B_t$. The upper derivative of its absolute value
+is bounded by $-k|U_t^u-\sqrt2B_t|+|A(\sqrt2B_t)|$.
+The path and its derivatives on compact initial and parameter sets
+are bounded by polynomials in the Brownian supremum, justifying
+differentiation in expectation.
+
+In detail, each variation solves $\dot Z=A'(U_t^u)Z+F$ with
+$A'\le-k$ and $F$ a sum of products of lower variations and
+polynomially bounded coefficients. By induction, H\"older's
+inequality and convolution with $e^{-kt}$, all parameter variations
+have $L^p$ bounds polynomial in $|u|$, uniformly in time. For starts
+$u,v$ their differences have bounds
+\[
+ C(1+|u|^m+|v|^m)(1+t)^m e^{-kt}.
+\]
+The zeroth order estimate is $|U_t^u-U_t^v|\le e^{-kt}|u-v|$.
+Each subtracted source contains a lower variation difference or a
+coefficient difference, including that of the damping. The same
+decay holds for a single variation involving an initial derivative,
+since $\partial_u U_t^u=\exp(\int_0^t A'(U_s^u)\dd s)$ and every
+higher source then contains such a derivative. Composition with
+$\psi$ preserves the estimates.
+
+Integrate the difference of the two expectations against $\pi(\dd v)$.
+Derivatives of $\pi$ are controlled by \eqref{tilt} and $k\ge127$
+absorbs all fixed powers of time. Time derivatives follow from
+$\partial_tP_t\psi=P_t\bL\psi=\bL P_t\psi$ by It\^o's formula and
+the semigroup property, using the spatial bounds. Integration gives
+\eqref{poisson}.
+\end{proof}
+
+We write $\id(u)=u$, $\psi_1=\bR\id$ and
+\begin{equation}\label{MN}
+ \bM\psi=\pi((\bR\psi)')=-\pi(u\psi),\qquad
+ \bN\psi=-\pi(u\bR\psi)=-\pi(\psi_1\psi).
+\end{equation}
+Indeed $\pi(v\bL w)=-\pi(v'w')$ by integration by parts.
+It follows that
+\begin{equation}\label{gs}
+ g_D=\frac1{K-\phi_D'},\qquad
+ c_D=\bN\id=\pi((\psi_1')^2)\ge(\pi\psi_1')^2=g_D^2.
+\end{equation}
+For the first identity, differentiating the mean $x$ of
+\eqref{gibbs} along $y=\Phi_D(x)$ gives $1=(K-\Phi_D')g_D$.
+For the second use \eqref{poisson} in \eqref{gc}. For $D>0$
+we have $c_D>g_D^2$. Indeed, equality would require $\psi_1'$
+to be constant on the support of $\pi$, which is all of $\R$.
+Then $\bL\psi_1=A\psi_1'$ could not equal $u$ since $A$ has
+a nonzero cubic term. Both quantities are smooth down to $D=0$
+by reflection and Lemma~\ref{lem:semigroup}.
+If $\rho$ denotes the density of $\pi$, a quadrature suffices,
+\[
+ \psi_1'(u)=\rho(u)^{-1}\int_{-\infty}^u v\rho(v)\dd v .
+\]

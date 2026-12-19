@@ -1,0 +1,223 @@
+\section{The diffusivity window and orbital instability}\label{sec:window}
+
+For equal maxima the scalar return has a unique fixed point. We first
+use it to compute a difference of diffusivities without subtracting
+two uncontrolled location errors. We then allow the maxima to vary
+and solve for a trajectory that leaves the periodic orbit.
+
+\subsection{Equal maxima and a fixed cell parameter}
+Take every maximum equal to $R$ in Proposition~\ref{prop:history}.
+Write $\lambda_{\rm per}(D,R)$ and $T_{\rm per}(D,R)$ for the
+fitted parameter and crossing variance. At fixed $D$,
+\begin{equation}\label{periodic}
+ \begin{split}
+ T_{\rm per}(D,R)&=\tau_D(R)+\st(r),\\
+ \lambda_{\rm per}(D,R)&=\Lambda(D,\eps)+D\chi_D\tau_D(R)+\st(rD).
+ \end{split}
+\end{equation}
+Indeed we divide the error in \eqref{realreturn} by
+$1-q_D(R)\asymp R$, whose changes are bounded by $CR|\Delta\log R|$
+on a common box. The second line follows from \eqref{realmatch}.
+The error bounds for differences in \eqref{periodic} apply over the
+whole interval with $|\Delta\log R|$, by subdivision into boxes.
+
+Choose $\kappa=\lambda_{\rm c}/(8\beta)$. For a fixed cell we need
+a zero of
+\begin{equation}\label{scalar}
+ G_R(D)=\af(D)-a-\eps\lambda_{\rm per}(D,R).
+\end{equation}
+On $[\kappa\eps,D_{\max}]$, \eqref{coarselambda} gives
+$\eps|\Delta\lambda_{\rm per}|\le Cr|\Delta D|$ at fixed $R$.
+Since $\af'(D)=\beta+O(D)$, all the divided differences of $G_R$
+are bounded above and away from zero for small $D_{\max},\eps$.
+By \eqref{periodic}, $\lambda_{\rm per}=\lambda_{\rm c}+O(D+\eps)$,
+so $G_R(\kappa\eps)<0$. Choosing $\eta$ small compared with
+$\af(D_{\max})-a_0$ gives $G_R(D_{\max})>0$.
+There is a unique root $D_\eps(R)$ in this interval, continuous in
+$R$. The mean value theorem for $\af$ gives
+\begin{equation}\label{Dlocation}
+ D_\eps(R)=\Ds+\eps\left(\frac{\lambda_{\rm c}}\beta+
+                                    O(\Ds+\eps)\right).
+\end{equation}
+Uniqueness here concerns \eqref{scalar} for the constructed family.
+
+We can now state the coefficient of the window in terms of just the
+stationary diffusion and one scalar equation.
+\begin{theorem}\label{thm:sharp}
+With the parameters of Theorem~\ref{thm:main}, put
+$D_{\rm s}=\Ds+\eps\lambda_{\rm c}/\beta$. Uniformly for
+$R_{\min}\le R_1<R_2\le\Rm$,
+\begin{equation}\label{sharp}
+ \begin{split}
+ D_\eps(R_1)-D_\eps(R_2)
+   &=\eps D_{\rm s}\,\frac{\chi_{\Ds}}{\af'(\Ds)}
+      \big[\tau_{\Ds}(R_1)-\tau_{\Ds}(R_2)\big]\\
+   &\hspace{2em}{}\times(1+O(\sqrt\eps/R_1^2)).
+ \end{split}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $D_j=D_\eps(R_j)$. Subtract the equations at \emph{fixed} $D_1$
+to obtain
+\begin{align*}
+ G_{R_2}(D_1)-G_{R_2}(D_2)
+ &=\eps\big(\lambda_{\rm per}(D_1,R_1)-\lambda_{\rm per}(D_1,R_2)\big)\\
+ &=\eps D_1\big(\chi_{D_1}[\tau_{D_1}(R_1)-\tau_{D_1}(R_2)]
+                          +O(r\log(R_2/R_1))\big).
+\end{align*}
+By \eqref{taudiff} the difference of $\tau$ is comparable to
+$R_2^2-R_1^2$. In comparison,
+\[
+ r\log(R_2/R_1)\le\frac{r}{2R_1^2}(R_2^2-R_1^2)
+                   \le\tfrac12\eps^{1/6}(R_2^2-R_1^2).
+\]
+Thus $D_1>D_2$. Since $\partial_R\tau_D/R$ is smooth up to zero by
+Lemma~\ref{lem:sign}, replacing $D_1$ by $\Ds$ inside the parentheses
+costs $O(\eps(R_2^2-R_1^2))$. Also $D_1/D_{\rm s}=1+O(\eps)$
+by \eqref{Dlocation}. The divided difference of $G_{R_2}$ between
+$D_1,D_2$ is $\af'(\Ds)+O(r)$ by \eqref{coarselambda}.
+These estimates give \eqref{sharp}.
+\end{proof}
+
+As an example, let $a=a_0$, $K=128$ and $b=127/256$.
+Then $\beta=1/32768$ and $\lambda_{\rm c}/\beta=8160$.
+By \eqref{Dlocation}, $D_\eps(R)\sim8160\eps$, while \eqref{sharp}
+and continuity at zero give, for each fixed $R>0$ in the branch,
+\begin{equation}\label{example}
+ \lim_{\eps\downarrow0}
+ \frac{D_\eps(R_{\min})-D_\eps(R)}{\eps^2}=\mathcal C(R).
+\end{equation}
+At $R=3/2$ the value is about $0.01675855$.
+Appendix~\ref{sec:example} bounds this number by rational intervals.
+It concerns the limiting coefficient only. The theorems do not
+specify a numerical threshold for $\eps$.
+
+\subsection{Amplitude and regularity of the periodic laws}
+The root of \eqref{scalar} gives \eqref{sde} with exactly the
+prescribed $a$. The period is minimal because the mean has just
+one maximum and one minimum per excursion. Extending the laws
+periodically gives a solution on the whole time axis, since the laws
+at the endpoints agree. For fixed $\eps$, the period and the law at
+minimum voltage vary continuously with $R$ by
+Proposition~\ref{prop:history}. So does $\sigma=\sqrt{D_\eps(R)}$.
+By \eqref{sync} the laws therefore converge uniformly on any common
+bounded time interval as $R$ tends to a given radius. Uniform
+continuity of the limiting path on that interval gives continuity
+after rescaling the periods to one.
+
+To see that the laws have smooth densities, first apply It\^o's
+formula to polynomial tests. Their time derivatives in expectation
+are polynomials in moments, including $x(t)$. All moments are
+continuous by the higher bounds in Proposition~\ref{prop:history}.
+Iteration gives smoothness of each moment in time.
+In space-time, \eqref{fp} has the form of a sum of squares plus a
+first-order field and a scalar term, all smooth. The field
+$\sqrt D\partial_v$ and the time derivative plus the drift in
+\eqref{sde}, together with their bracket, span all three directions,
+since the bracket has recovery component $\sqrt D\eps$.
+H\"ormander's theorem \cite[Theorem 1.1]{Hor} gives local smoothness
+of distributional solutions with smooth right side under this rank
+condition. Our right side is zero after moving all terms to the left,
+so the space-time measure $\dd t\,\mu_t$ has a smooth density.
+Testing in space against compactly supported smooth functions and
+using continuity in time identifies this density at every phase.
+
+The mean oscillation is $R+L_i$. By \eqref{left}, \eqref{Dlocation}
+and smoothness of $L_D/R$ we have \eqref{amp}. On a common box,
+\eqref{sharp} gives
+\[
+ |\Delta D|\le C\eps D_{\rm s} R^2 |\Delta\log R|,\qquad
+ |\Delta\sigma|\le C\eps\sqrt{D_{\rm s}} R^2 |\Delta\log R|.
+\]
+The error in \eqref{left} therefore changes by at most
+$C(1+\log N)|\Delta R|/N$. The change in $L_D$ caused by $D$ is
+$O(R|\Delta D|)$. Since $\partial_R L_D\asymp1$, the oscillation
+increases strictly. At the lower endpoint $L_i/R\to1$.
+
+For the diameter, projection to the voltage mean gives the lower
+bound. The upper bound follows by comparing all laws with a common
+one, the frozen law at $x=\xf(D)$ and $y=\yf(D)$. Indeed
+$\|Y-\yf(D)\|_2\le C(R^2+r\sigma)$, and by
+Proposition~\ref{prop:history} the voltage law is within
+$C\sigma(R^2+r)$ of the stationary law at the current $x$ and
+recovery $\Phi_D(x)$. The latter voltage law varies by $O(R)$ in
+$\W$ by synchronous contraction with an input change
+$K\Delta x-\Delta\Phi_D$. Coupling the voltages and setting the
+comparison recovery equal to $\yf(D)$ proves \eqref{size}.
+Finally \eqref{sharp} and \eqref{taudiff} give \eqref{width}.
+Dividing by the sum of the two square roots gives the stated order
+for the Brownian coefficient.
+
+\subsection{A solution that approaches the orbit in the past}
+Fix a periodic solution on the branch and keep $R,D=D_\eps(R)$
+as reference values. It suffices to find a solution at exactly the
+same cell parameters which approaches $\cO$ in the past but whose last
+maximum exceeds $R$. This tests a complete return, even when $R$ is
+small.
+
+For a sequence $\xi$ in \eqref{box}, define the normalized mismatch
+and a scalar function of a log change $w$ by
+\begin{equation}\label{mismatch}
+ m_i(\xi)=\frac{\lambda_i-\lambda_{\rm per}}{D\chi_D},
+ \qquad
+ H_R(w)=(1-q_D(Re^w))\big(\tau_D(Re^w)-\tau_D(R)\big).
+\end{equation}
+By \eqref{realmatch},
+$m_i=\mathcal T_i-T_{\rm per}+\rho_i$ with $\rho_i(0)=0$ and
+$\Lip\rho_i\le Cr$. Subtracting the periodic return in
+\eqref{realreturn}, with $q=q_D(Re^{\xi_{i+1}})$, gives
+\begin{equation}\label{back}
+ m_i-qm_{i+1}=H_R(\xi_{i+1})+E_i(\xi),\qquad
+ E_i(0)=0,\quad \Lip E_i\le Cr .
+\end{equation}
+In detail, $E_i$ is the change of the return error plus
+$\rho_i-q\rho_{i+1}$ and
+$(q-q_D(R))(T_{\rm per}-\tau_D(R))$.
+The last term has Lipschitz bound $CrR$ by \eqref{periodic} and
+smoothness of $q_D$. If $S$ deletes the first entry of a sequence,
+then $E_i(\xi)=E_0(S^i\xi)$ by Proposition~\ref{prop:history}.
+
+We have $H_R(0)=0$ and, for $|w|\le d_0$ with $d_0$ sufficiently
+small,
+\begin{equation}\label{Hslope}
+ -H_R'(w)\asymp R^3 .
+\end{equation}
+In fact the term from differentiating $\tau_D(Re^w)$ is negative
+of order $R^3$ by \eqref{taudiff}. The other term is bounded by
+$Cd_0 R^3$ since $|\partial_w q_D(Re^w)|\le CR$.
+Prescribe $\xi_0=h$ with $0<h<d_0$, and solve
+\begin{equation}\label{inverse}
+ \xi_{i+1}=H_R^{-1}(-E_i(\xi)),\qquad i\ge0 .
+\end{equation}
+For the closed ball of radius $d_0$ in $\ell^\infty$ we have the
+following image bound. By \eqref{Hslope}, $H_R([-d_0,d_0])$ contains
+$[-cR^3d_0,cR^3d_0]$, whereas $|E_i|\le Crd_0$.
+All constants so far are uniform for $R\ge\eps^{1/6}$. We now
+take $R\ge R_{\min}=M_0\eps^{1/6}$ and choose $M_0$ large enough
+that $Cr/R^3\le C/M_0^3<c$, with $c$ from the image bound.
+The map \eqref{inverse} with first entry $h$ then sends the ball into itself and
+has Lipschitz constant at most
+\[
+ \theta=C' r/R^3\le C'/M_0^3<1
+\]
+after increasing $M_0$ if necessary. We decrease $\eps_0$ so that
+$R_{\min}<\Rm$. At the fixed point the history decays into the past.
+Indeed by $E_j(\xi)=E_0(S^j\xi)$ and $E_0(0)=0$,
+\[
+ \|S^{i+1}\xi\|_\infty
+   \le\frac{1}{cR^3}\sup_{j\ge i}|E_j(\xi)|
+   \le\theta\|S^i\xi\|_\infty .
+\]
+
+Now \eqref{back} reads $m_i=q_D(R_{i+1})m_{i+1}$. Since $m$ is
+bounded and $q_D(R_{i+1})\le1-cR$, every $m_i$ vanishes. We have
+therefore constructed a true solution with one fixed $\lambda$.
+On excursion $i$ its distance to $\cO$ tends uniformly to zero as
+$i\to\infty$ by the convergence of $S^i\xi$ and
+Proposition~\ref{prop:history}. The excursion durations tend to the
+positive period. At time zero its distance is at least
+$R(e^h-1)$ by comparison of voltage means. Starting this solution
+arbitrarily far in the past proves orbital instability by
+Lemma~\ref{lem:flow}. Together with Lemma~\ref{lem:rest}, this
+completes the deduction of Theorem~\ref{thm:main} from
+Proposition~\ref{prop:history} and Lemma~\ref{lem:sign}.

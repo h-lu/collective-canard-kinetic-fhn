@@ -1,0 +1,247 @@
+\section{What the population carries through the fold}\label{sec:passages}
+
+We now let recovery evolve. A cycle must meet two conditions. After
+the fast fall it must start climbing at the right height. It must
+also pass through the fold with the right speed to follow the middle
+branch. We will use the left turning point for the first condition
+and a small adjustment of the recovery drift for the second.
+The dependence of that adjustment on the previous excursion is the
+main issue.
+
+\subsection{Equations for means and fluctuations}
+At fixed $D>0$ make the change of variables
+\begin{equation}\label{scale}
+ X=x+\sigma U,\qquad Y=y+r\sigma V,\qquad
+ \lambda=\frac{\af(D)-a}{\eps}.
+\end{equation}
+To see why the recovery fluctuation has an extra factor $r$, first
+drive $\dot Z=\eps(\sigma U-bZ)$ by the stationary scalar voltage
+$U$ of \eqref{gc} with $x$ fixed. In stationarity,
+\[
+ Z_t=\eps\sigma\int_0^\infty e^{-\eps bs}U_{t-s}\dd s,\qquad
+ \Var Z_t=\frac{\eps D}{b}\int_0^\infty
+             e^{-\eps bs}\E(U_0U_s)\dd s .
+\]
+Indeed, in the double integral for the variance, integrate first
+over the smaller of the two lags at fixed difference. The last
+integral tends to $c_D$ by exponential decay. In the population,
+$U$ itself responds to recovery. We prove uniform moment bounds
+for the coupled fluctuations in Section~\ref{sec:response}.
+
+Subtracting the means in \eqref{sde}, with $A,H$ from \eqref{H},
+gives
+\begin{equation}\label{cent}
+ \begin{split}
+ \dd U&=[A(U)-\sigma\ell-rV]\dd t+\sqrt2\dd B_t,\qquad
+ \ell=\E H(U)-h_0,\\
+ \dot V&=rU-\eps bV,\qquad \E U=\E V=0.
+ \end{split}
+\end{equation}
+Thus $\ell$ measures the discrepancy from the stationary voltage
+average at the current $x$. For $p=\dot z$ the exact mean equations are
+\begin{equation}\label{mean}
+ p=\phi_D(z)-n+D\ell,\qquad \dot n=\eps(z-bn-\eps\lambda).
+\end{equation}
+In particular
+\begin{equation}\label{acc}
+ \dot p=(\phi_D'-b\eps)p-\eps Q_D+\eps^2\lambda+J,\qquad
+ J=D(\dot\ell+b\eps\ell).
+\end{equation}
+Conversely, given centered fluctuations satisfying \eqref{cent} and
+a path with velocity satisfying \eqref{acc}, we recover $n$ from
+\eqref{mean} and hence a solution of \eqref{sde}.
+
+\subsection{A scalar equation on the limiting excursion}
+Set $T=\E V^2=\Var(Y)/(\eps D)$. Its exact derivative involves a
+mixed moment,
+\[
+ \dot T=2r\E(UV)-2\eps b T.
+\]
+On the slow rise we will obtain $\E(UV)=r(c_D-g_DT)+O(r^3)$.
+The term $c_D$ comes from integrating the past voltage fluctuations
+in $V$, while $-g_DT$ comes from the feedback $-rV$ in \eqref{cent}.
+Accordingly define the slow drift, rate per unit voltage and local
+equilibrium variance by
+\begin{equation}\label{Gamma}
+ \bF_D(z,T)=2[c_D-(b+g_D)T],\qquad
+ \Gamma_D=\frac{2(b+g_D)}{B_D},\qquad \Theta_D=\frac{c_D}{b+g_D}.
+\end{equation}
+Along the limiting rise $\dd z/\dd(\eps t)=B_D(z)$, and on the fast
+fall the limiting change in $T$ is zero. This leads to a scalar
+problem which can be solved before constructing the periodic laws.
+
+\begin{definition}\label{def:tau}
+For $0<R\le R_{\rm b}$ let $T_{R,D}$ solve
+\begin{equation}\label{Tlim}
+ T_{R,D}'=\Gamma_D(\Theta_D-T_{R,D}),\qquad
+ T_{R,D}(-L_D(R))=T_{R,D}(R).
+\end{equation}
+Define
+\begin{equation}\label{tau}
+ \tau_D(R)=T_{R,D}(0),\qquad
+ q_D(R)=\exp\left(-\int_{-L_D(R)}^R\Gamma_D(s)\dd s\right).
+\end{equation}
+At $R=0$ set $\tau_D(0)=\Theta_D(0)$, $q_D(0)=1$.
+\end{definition}
+
+To propagate a value $T$ from one rising crossing of zero to the
+next, solve first from $0$ to $R$ and then from $-L_D(R)$ to $0$,
+carrying over the endpoint value. This affine map has slope $q_D(R)$
+with $1-q_D(R)\asymp R$. Hence \eqref{Tlim} has a unique solution,
+and the map is
+\begin{equation}\label{return}
+ T\longmapsto q_D(R)T+(1-q_D(R))\tau_D(R).
+\end{equation}
+Why might a longer rise \emph{lower} the value at the fold?
+Consider first a constant rate $\gamma>0$ and an increasing linear
+target $\theta+mz$ on $[-R,R]$, with $m>0$. The solution with equal
+endpoint values is
+\[
+ T(z)=\theta+m(z-1/\gamma)
+             +\frac{mR e^{-\gamma z}}{\sinh(\gamma R)} .
+\]
+Hence $T(0)=\theta-m\gamma R^2/6+O(R^4)$ as $R\to0$.
+The low target values just before the fold have more influence
+there than the high values from the preceding excursion.
+In \eqref{Tlim}, the rate varies, the endpoints are asymmetric,
+and $\Theta_D$ need not even be monotone. The next lemma gives
+the sign and size of the effect on the full interval.
+
+\begin{lemma}\label{lem:sign}
+For all sufficiently small $D\ge0$, $\tau_D(R)$ is smooth jointly
+in $D,R$ up to the axes, and
+\begin{equation}\label{taudiff}
+ cR\le-\partial_R\tau_D(R)\le CR,\qquad 0\le R\le R_{\rm b}.
+\end{equation}
+\end{lemma}
+
+Appendix~\ref{sec:sign} proves the lemma by pairing voltages of
+equal height. To display the small variance changes in
+Figure~\ref{fig:variance}(a), put $s_0=bK^3/2$ and use
+\[
+ \widehat Q(z)=s_0(\Theta_0(z)-\Theta_0(0)),\qquad
+ \widehat T(z)=s_0(T_{R,0}(z)-\Theta_0(0)).
+\]
+The open circles mark the equal endpoint values and the filled circle
+marks the variance at the fold. Panel (b) shows the increasing function
+\begin{equation}\label{Cexample}
+ \mathcal C(R)=\frac{\lambda_{\rm c}\chi_0}{\beta^2}
+                [\tau_0(0)-\tau_0(R)],\qquad
+ \lambda_{\rm c}=\frac{1+2b}{8},\qquad \chi_0=\frac{b+1/2}{K^2}.
+\end{equation}
+At $a=a_0$ this is the limiting width divided by $\eps^2$ from
+$R_{\min}$ to a fixed $R$, as we prove in
+Section~\ref{sec:window}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{figures/variance.pdf}
+ \caption{Numerical quadrature of \eqref{Tlim} at $D=0$,
+ $K=128$, $b=127/256$. Panel (b) gives the limiting width
+ coefficient $\mathcal C(R)$, extended continuously to $R=0$.}\label{fig:variance}
+\end{figure}
+
+\subsection{Matching a sequence of excursions}
+For a periodic solution, one crossing value suffices. To decide
+stability we need to vary the maxima independently. Index them
+\emph{toward the past}, with $R_0$ the final maximum. Excursion $i$
+falls from $R_{i+1}$ to $-L_i$ and rises to $R_i$. Temporarily allow
+a constant $\lambda_i$ on each excursion. We require continuity of
+the laws and of $z,p,n$ through the joins. If all $\lambda_i$ agree,
+this gives a solution at fixed parameters.
+
+In chronological order the relevant positions of the mean are
+\[
+ \cdots\ \longrightarrow\ 0\ \longrightarrow\ R_{i+1}
+ \ \longrightarrow\ -L_i\ \longrightarrow\ 0
+ \ \longrightarrow\ R_i\ \longrightarrow\ \cdots
+\]
+where the displayed zeros are rising crossings. We will compare
+the variances there. For the estimates fix any $\kappa>0$ and use
+\begin{equation}\label{box}
+ \begin{gathered}
+ \kappa\eps\le D\le D_{\max},\qquad
+ \eps^{1/6}\le R\le\Rm,\qquad N=R^2/\eps,\\
+ R_i=R e^{\xi_i},\qquad \|\xi\|_\infty\le d_0 .
+ \end{gathered}
+\end{equation}
+The construction uses $R\ge\eps^{1/6}$, so its constants will be
+independent of the larger lower cutoff $M_0\eps^{1/6}$ needed for
+instability. In particular
+\begin{equation}\label{small}
+ N\ge r^{-4/3},\qquad (1+\log N)/N=o(r),\qquad
+ r/R^2\le\eps^{1/6}.
+\end{equation}
+Choose $d_0>0$ small enough that $\Rm e^{d_0}<R_{\rm b}$. Shrinking
+$\eps_0,D_{\max}$ as needed is allowed for fixed $\kappa$.
+Each excursion has four pieces, separated by the two crossings of
+zero and the minimum. We compare corresponding positions using the
+fraction of the voltage interval traversed on each piece.
+
+\begin{definition}\label{def:Lip}
+In a box \eqref{box}, $e=\st(h)$ means that $|e|\le Ch$ and
+$|\Delta e|\le Ch\|\Delta\xi\|_\infty$ at fixed $D$, uniformly in
+indices and corresponding positions. The weight $h$ may be evaluated
+on either path when the values are comparable. We indicate explicitly
+when the estimate includes a change of $\sigma$, in which case
+$\|\Delta\xi\|_\infty$ is replaced by
+$\|\Delta\xi\|_\infty+|\Delta\sigma|$.
+\end{definition}
+
+The drift correction contains a part independent of the excursion and
+a part proportional to the variance at the fold. Define
+\begin{equation}\label{pl}
+ \lambda_{\pl}(D)=[B_D(B_D'+b)]_{z=0},\quad
+ \lambda_{\pl}(0)=\lambda_{\rm c},\quad
+ \chi_D=\frac{\phi_D''(0)^2}{K^2}\lambda_{\pl}(D).
+\end{equation}
+In particular $\chi_D>0$ for small $D$. The following proposition
+gives the estimates needed to pass from fitted excursions to a branch
+and to instability. Its proof occupies Sections~\ref{sec:velocities}--\ref{sec:matching}.
+
+\begin{proposition}\label{prop:history}
+For all sufficiently small $D_{\max},\eps_0>0$, every
+$0<\eps<\eps_0$ and every history in
+\eqref{box}, there is a choice of excursions with centered solutions
+of \eqref{cent} and means satisfying \eqref{mean} on $(-\infty,0]$,
+the final maximum occurring at time zero. The choice depends only
+on the maxima and parameters, independently of the reference scale
+$R$. Each fall and rise is strictly monotone in $z$. Deleting the
+final maximum and its incoming excursion gives
+the choice for the shifted history, up to translation in time.
+Constant maxima give a periodic solution.
+
+Within each box, for fixed $\eps$, the laws in $\W$ at corresponding
+positions, the durations and the fitted parameters depend continuously
+on $(\xi,\sigma)$, uniformly in $i$ and position. The moments
+of $U,V$ of every fixed order are bounded uniformly also in $\eps$.
+With changes of $\sigma$ included,
+\begin{align}
+ L_i&=L_D(R_{i+1})+\st\big(\eps(1+\log N)/R\big),\label{left}\\
+ |\Delta\lambda_i|&\le C(\|\Delta\xi\|_\infty+|\Delta\sigma|).
+ \label{coarselambda}
+\end{align}
+On the rise, $n=\phi_D(z)+O(\eps)$ and
+$\W(\Law(U),\pi_{x,\sigma})\le Cr$, with
+$p/\eps=B_D(z)+o(1)$ uniformly where the distance in $z$ to
+both turns is at least $cR$ for any fixed $c>0$. On the fall,
+$n=\phi_D(R_{i+1})+O(\eps(1+\log N))$ and
+$\W(\Law(U),\pi_{x,\sigma})\le C(R^2+r)$.
+
+Let $\mathcal T_i$ be $T$ at the rising crossing of $z=0$ in excursion $i$.
+At fixed $D$ the following estimates hold, with
+$q=q_D(R_{i+1})$ in \eqref{realreturn},
+\begin{align}
+ \mathcal T_i&=q \mathcal T_{i+1}+(1-q)\tau_D(R_{i+1})+\st(rR),\label{realreturn}\\
+ \lambda_i&=\Lambda(D,\eps)+D\chi_D \mathcal T_i+\st(rD).\label{realmatch}
+\end{align}
+Here $\Lambda(D,\eps)=\lambda_{\rm c}+O(D+\eps)$ is a smooth
+function independent of the maxima, given by \eqref{Lambda}.
+\end{proposition}
+
+The indexing in \eqref{realreturn} is crucial. Between crossings
+$i+1$ and $i$ the population passes over $R_{i+1}$, while $R_i$
+is still ahead of it. In \eqref{realmatch} the dependence on this
+future maximum, at fixed $\mathcal T_i$, enters only through the error.
+The difference estimates in Definition~\ref{def:Lip} let us use
+these facts for arbitrarily small perturbations.

@@ -1,0 +1,241 @@
+\section{From the distribution back to the mean path}\label{sec:lag}
+
+The remaining fixed point problem concerns the forcing
+$D(\dot\ell+b\eps\ell)$ in \eqref{acc}. A bound of order $\eps$ for
+the lag $\ell$ on the rise will not suffice for $\dot\ell$. Away
+from a turn we need order $\eps^2$ for the derivative. We obtain
+both orders by comparing expectations to the scalar diffusion at
+the current voltage.
+
+\subsection{Estimating the change of a test expectation}
+For the tests of Lemma~\ref{lem:semigroup} put
+\begin{equation}\label{functionals}
+ \begin{gathered}
+ \mathfrak m_j\psi=\E[V^j\psi(U)],\quad
+ T_j=\E V^j,\quad \eta_j=\mathfrak m_j-T_j\pi\qquad(j\ge0),\\
+ \gamma=\mathfrak m_0,\qquad \nu=\mathfrak m_1=\eta_1,\qquad T=T_2 .
+ \end{gathered}
+\end{equation}
+A dot on a functional differentiates its value on a fixed test, and
+$\pi_x,\pi_{xx}$ differentiate only the measure. Thus
+$\ell=\eta_0 H$ and $\dot\ell=\dot\eta_0 H+p\eta_0 H_x$.
+Write $\partial$ for differentiation of a test in its scalar
+argument $u$ (distinct here from a position on a piece). By
+It\^o's formula,
+\begin{equation}\label{hierarchy}
+ \dot{\mathfrak m}_j=\mathfrak m_j\bL-\sigma\ell\mathfrak m_j\partial
+  -r\mathfrak m_{j+1}\partial+jr\mathfrak m_{j-1}(u\,\cdot)
+  -j\eps b\mathfrak m_j ,
+\end{equation}
+omitting terms with $j=0$ as a factor. All identities on tests
+follow with one-sided derivatives where necessary by \eqref{mom}.
+A bound on a functional is a bound on each test, uniform for families
+with common polynomial estimates on the finitely many derivatives
+used, and homogeneous in the test bounds. For instance
+$\mathfrak m_j=\st(1)$ by Lemma~\ref{lem:noise} and the mean value
+theorem, using derivatives through order one. In comparisons of
+varying tests, the change of test is estimated by the individual
+functional bound.
+
+For $\dot Y_s=Y_s\bL_s+F_s$, where $\bL_s$ uses $x(s),\sigma$,
+freeze the centered semigroup of Lemma~\ref{lem:semigroup} at the
+terminal time $t$. Then
+\begin{equation}\label{duhamel}
+ Y_t\psi=(Y_t1)\pi_t\psi+\int_{-\infty}^t
+  [Y_s(\bL_s-\bL_t)+F_s]\, C_{t-s}^{x(t),\sigma}\psi\dd s .
+\end{equation}
+Indeed for $q_s=C_{t-s}^{x(t),\sigma}\psi$ we have
+\[
+ \frac{\dd}{\dd s}(Y_s q_s)=(\dot Y_s)q_s-Y_s\bL_t q_s .
+\]
+For the moment functionals this is It\^o's formula with
+$\partial_s q_s=-\bL_t q_s$. For their derivatives and the centered
+functionals, substitute \eqref{hierarchy} and differentiate the
+resulting moments and stationary integrals. The polynomial bounds
+of Lemma~\ref{lem:semigroup} and \eqref{mom} justify each operation.
+The functionals propagated below are continuous across joins and
+piecewise differentiable, so the intermediate endpoint terms cancel.
+The initial term tends to zero in the remote past by the exponential
+decay of the centered semigroup.
+
+We detail the estimates for \eqref{duhamel} because the comparison
+of two periods involves different elapsed times. For the weights
+$w=1,\omega,\omega^2,\Omega$ and their sums with nonnegative
+coefficients depending only on $r$, a source $F=\st(w)$ contributes
+$\st(w)$. If $Y=\st(1)$ or $\st(\omega)$, the term involving the
+generator difference contributes respectively $\st(\omega)$ or
+$\st(\omega^2)$. To see this, let $a_j$ be the elapsed time from
+$s$ to $t$ in clock $j$ and $a=\min(a_1,a_2)$. By
+\eqref{compareclock} we have $a_1\asymp a_2$ and
+$|a_1-a_2|\le C\delta a$. The semigroup tests with the required
+polynomial bounds are $O(e^{-105a_j})$ and their difference is
+$O(\delta e^{-90a})$ by Lemma~\ref{lem:semigroup}. By
+\eqref{weightgrowth} the weight at $s$ is bounded by $e^{54a}w(t)$,
+using the shorter clock. For the generator change,
+\[
+ x(s)-x(t)=-\int_s^t p(v)\dd v .
+\]
+Both this increment and its change divided by $\delta$ are bounded
+in magnitude by $C(1+a)e^{27a}\omega(t)$ by \eqref{compareclock}.
+The mean value formula gives the same estimates for
+$\bL_s-\bL_t$ up to polynomial factors in the test variable.
+With $Y=\st(\omega)$ this uses at most $e^{54a}$ in total.
+After including the Jacobian $\theta$ for the second integral,
+all bounds are integrable in the first clock.
+
+For a scalar unknown $l$ entering as $\sigma l\gamma\partial$ the
+individual contribution for a specified test, divided by $w(t)$,
+is at most $C\sigma\sup|l/w|$. For differences the analogous
+coefficient multiplying $\sup|\Delta l|/(\delta w)$ is at most
+$C\max\sigma_j$, with the other terms bounded by the individual
+estimates. These suprema are finite before absorption for fixed
+$\eps$ and a fixed pair with $\delta>0$, by \eqref{mom},
+\eqref{hierarchy} and the positive lower bounds of the weights.
+
+\subsection{A derivative estimate through the turns}
+The identity $T_1=0$ removes a term of order $r$ in the voltage
+average. To gain the further order needed for $\dot\ell$, we
+differentiate first at recovery exponent two and work downwards.
+
+\begin{lemma}\label{lem:lag}
+Along the paths constructed with prescribed forcing,
+\begin{equation}\label{lagbounds}
+ \begin{gathered}
+ \ell,\eta_0=\st(\omega),\qquad \dot\ell,\dot\eta_0=\st(\Omega),\\
+ \eta_j=\st(r+\omega)\quad(j\ge1),\qquad
+ \dot{\mathfrak m}_2=\st(\omega),\qquad
+ \dot\nu=\st((r+\omega)\omega).
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first compare with the stationary law, then estimate time
+derivatives using the same integral formula.
+
+\step{1}{The stationary reference}
+By \eqref{hierarchy}, $\dot T_j=jr\mathfrak m_{j-1}\id
+-j\eps bT_j=\st(r)$ for $j\ge1$. Since $\pi\bL=0$,
+\begin{equation}\label{etaeq}
+ \begin{split}
+ \dot\eta_j={}&\eta_j\bL-\sigma\ell\mathfrak m_j\partial
+       -r\mathfrak m_{j+1}\partial+jr\mathfrak m_{j-1}(u\,\cdot)\\
+       &-j\eps b\mathfrak m_j-\dot T_j\pi-T_j p\pi_x .
+ \end{split}
+\end{equation}
+For $j=0$, $\eta_0 1=0$, $\eta_0=\st(1)$ and $p=\st(\omega)$.
+In \eqref{duhamel} for $\eta_0$ with terminal test $H$, all terms
+except that containing $\sigma\ell$ contribute $\st(r+\omega)$.
+Absorption in this weight gives $\ell=\st(r+\omega)$. Thus
+\eqref{etaeq} and \eqref{duhamel} give $\eta_j=\st(r+\omega)$ for
+every fixed $j$. In particular $r\nu=\st(\omega)$ since
+$\nu=\eta_1$ and $r^2\le\omega$. Using this in \eqref{etaeq} at
+$j=0$ and absorbing again in weight $\omega$ yields
+$\ell,\eta_0=\st(\omega)$.
+Now \eqref{etaeq} itself gives $\dot\eta_0=\st(\omega)$, hence
+$\dot\gamma,\dot\ell=\st(\omega)$. From \eqref{hierarchy} and
+$\mathfrak m_j\bL=\eta_j\bL$ we also get
+$\dot{\mathfrak m}_j=\st(r+\omega)$ for $j\ge1$ and
+$\dot T=2r\nu\id-2\eps bT=\st(\omega)$.
+
+\step{2}{Time derivatives}
+Differentiate \eqref{hierarchy} at $j=2$ on fixed tests, writing
+$\bL_x\psi=A_x\psi'$. Then
+\[
+ \begin{split}
+ \ddot{\mathfrak m}_2={}&\dot{\mathfrak m}_2\bL+p\mathfrak m_2\bL_x
+  -\sigma\dot\ell\mathfrak m_2\partial-\sigma\ell\dot{\mathfrak m}_2\partial\\
+  &-r\dot{\mathfrak m}_3\partial+2r\dot\nu(u\,\cdot)
+                              -2\eps b\dot{\mathfrak m}_2 .
+ \end{split}
+\]
+All source terms are $\st(\omega)$ by Step 1. Since
+$\dot{\mathfrak m}_2 1=\dot T$, \eqref{duhamel} gives
+$\dot{\mathfrak m}_2=\st(\omega)$. Next
+\[
+ \ddot\nu=\dot\nu\bL+p\nu\bL_x-\sigma\dot\ell\nu\partial
+       -\sigma\ell\dot\nu\partial-r\dot{\mathfrak m}_2\partial
+       +r\dot\gamma(u\,\cdot)-\eps b\dot\nu .
+\]
+The source is now $\st((r+\omega)\omega)$. In \eqref{duhamel}
+the generator difference contributes the same order since
+$\dot\nu=\st(r+\omega)$ provisionally. Also $\dot\nu 1=0$, giving
+the claimed improvement for $\dot\nu$. Finally
+\[
+ \ddot\eta_0=\dot\eta_0\bL+p\eta_0\bL_x
+ -\sigma\dot\ell\gamma\partial-\sigma\ell\dot\gamma\partial
+ -r\dot\nu\partial-\dot p\pi_x-p^2\pi_{xx}.
+\]
+Here $r\dot\nu=\st(\omega^2)$ and the generator change in
+\eqref{duhamel} costs $\st(\omega^2)$. Since
+$\dot p=\st(\Omega)$ and $\omega^2\le C\Omega$, we use
+$\dot\ell=\dot\eta_0 H+p\eta_0 H_x$ to absorb the term in
+$\sigma\dot\ell$ first on $H$. This gives the bounds for
+$\dot\ell,\dot\eta_0$. There is no boundary contribution in
+\eqref{duhamel} at a join, since continuity of $p$ in
+\eqref{etaeq} gives continuity of $\dot\eta_0$.
+\end{proof}
+
+\subsection{Self-consistency and the actual turning points}
+The map $\mathcal J$ from prescribed to induced forcing is
+$\mathcal J(J)=D(\dot\ell+b\eps\ell)$. By Lemma~\ref{lem:lag} and
+$\eps\omega\le\omega^2\le C\Omega$,
+\begin{equation}\label{Jbounds}
+ \|\mathcal J(J)\|_\Omega\le CD,\qquad
+ \|\Delta\mathcal J(J)\|_\Omega\le C(D_{\max}\delta+|\Delta D|).
+\end{equation}
+The closed ball $\|J\|_\Omega\le h$ of piecewise continuous inputs
+(continuous separately on each closed piece) is complete, being
+a weighted supremum space. Fix $h$ small enough for
+Section~\ref{sec:velocities}, then take $D_{\max}$ sufficiently small.
+At fixed data \eqref{Jbounds} gives a contraction into this ball by
+\eqref{delta}. Its unique fixed point satisfies
+\[
+ \|\Delta J\|_\Omega\le C(\|\Delta\xi\|_\infty+|\Delta\sigma|).
+\]
+Consequently all preceding estimates on the fitted paths hold with
+the comparison of Definition~\ref{def:Lip} including changes of
+$\sigma$. This gives \eqref{coarselambda}.
+
+The reference scale $R$ enters the bounds and the norm, but does
+not enter \eqref{speeds}, \eqref{update}, \eqref{cent} or the rule
+for $\mathcal J$. Iterating from zero thus gives identical iterates
+for overlapping boxes and hence the same limit. Furthermore, deleting
+the most recent excursion commutes with the iteration, since the
+velocity fit is separate on each excursion and Lemma~\ref{lem:noise}
+uses only the past. Equal maxima therefore give periodic laws.
+For a general history, $p,\ell$ are continuous, so
+$n=\phi_D(z)+D\ell-p$ is continuous, with one-sided derivatives
+as in \eqref{mean} when $\lambda_i$ changes. On each excursion the
+reconstructed law solves \eqref{sde} with $a=\af(D)-\eps\lambda_i$.
+Equations \eqref{compareclock}, \eqref{mom} and \eqref{lagbounds}
+give the claimed continuity at corresponding positions.
+
+We improve the coarse height error \eqref{equale} using the true
+recovery equation. Since $n=\st(R^2+\eps)$, we have
+$\dot n=\st(\eps R)$. On the fall \eqref{times} and
+\eqref{compareclock} give
+$n(-L_i)-n(R_{i+1})=\st(\eps(1+\log N))$ with the same bound for
+partial changes. At both turns $p=0$, $\ell=\st(\eps)$. Hence
+\[
+ \phi_D(-L_i)-\phi_D(R_{i+1})=\st(\eps(1+\log N)).
+\]
+The smooth inverse in \eqref{update} gives \eqref{left}, and we
+obtain the asserted recovery heights on both passages from
+\eqref{mean}. The interior velocity estimate follows from
+\eqref{boundspeed}.
+
+Finally at time $t$ drive a stationary $\widetilde U$ with law
+$\pi_{x(t),\sigma}$ on the past by the same noise, keeping $x(t)$
+fixed. By $A'\le-k$ in \eqref{cent},
+\[
+ \|U(t)-\widetilde U(t)\|_2
+ \le C\int_{-\infty}^t e^{-k(t-s)}
+       (|x(s)-x(t)|+\sigma|\ell(s)|+r)\dd s
+ \le C(\omega(t)+r).
+\]
+The first bound uses polynomial growth in the change of drift and
+\eqref{mom}, the second uses \eqref{weightgrowth} and
+$|p|+|\ell|\le C\omega$. This proves the two voltage comparisons
+in Proposition~\ref{prop:history}. It remains to derive
+\eqref{realreturn} and \eqref{realmatch}.

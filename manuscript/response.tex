@@ -1,0 +1,182 @@
+\section{The centered law along a specified path}\label{sec:response}
+
+The mean path now fixes the coefficients in \eqref{cent}. Recovery
+averages the voltage over times of order $1/\eps$. Integrating
+absolute values alone would give a bound of order $1/r$ for $V$.
+We need the cancellation from signed fluctuations, also for the
+difference of two paths with different clocks.
+
+\begin{lemma}\label{lem:noise}
+For each path from Section~\ref{sec:velocities} there is a centered
+solution of \eqref{cent} on the entire past such that
+\begin{equation}\label{mom}
+ U,V=\st(1)\qquad\text{in every finite } L^p,\quad p\ge2.
+\end{equation}
+Its law up to any time depends only on the path up to that time and
+commutes with time translation. The comparison uses the clock
+\eqref{compareclock} and a common Brownian motion, with drift and
+noise coefficient of the second process multiplied by $\theta$
+and $\sqrt\theta$ in the first clock.
+\end{lemma}
+
+\begin{proof}
+We first obtain bounds for $U$ and $rV$. We then estimate the
+filtered voltage for a scalar diffusion and control the effect of
+restoring recovery. Write $|Z|_p=\sup_t\|Z(t)\|_p$ in this proof.
+
+\step{1}{Centering on the whole past}
+In the voltage drift $-\alpha U+\sigma H(U)-\sigma j-rV$ prescribe
+a bounded continuous function $j$ with $|\sigma j|\le1$.
+The derivative in $U$ is at most $-k$, and the two off-diagonal
+terms cancel in the squared Euclidean norm. Solutions with identical
+noise contract at rate at least $\eps b$. The scalar product with
+the drift is at most $-kU^2-\eps b V^2+|U|$. Thus starting at zero
+at $-T$ gives nonexplosion and bounded moments independent of $T$ for
+fixed $r$, by localization and It\^o's formula for powers of the
+squared norm. Contraction gives a limit driven by two-sided Brownian
+increments as $T\to\infty$, in every finite $L^p$ uniformly on
+compact time intervals.
+
+The recovery equation gives
+\begin{equation}\label{filter}
+ V=\mathcal K U,\qquad
+ (\mathcal K Z)(t)=r\int_{-\infty}^t e^{-\eps b(t-s)}Z(s)\dd s .
+\end{equation}
+In particular $r|V|_p\le |U|_p/b$. Put $m_p=|U|_p$.
+For $|U|^p$ at a single time, It\^o's formula gives
+\[
+ \frac1p\frac{\dd}{\dd t}\E|U|^p
+  \le-k\E|U|^p+(m_p/b+1)m_p^{p-1}+(p-1)m_p^{p-2}.
+\]
+Integrating from the past with the factor $e^{pkt}$ and taking
+suprema gives $km_p^2\le(m_p/b+1)m_p+p-1$.
+Thus $m_p\le C_p$ uniformly in $r$ since $k>1/b$.
+At the same path and parameters, changes of $j$ give
+$(k-1/b)|\Delta U|_2\le\sigma\|\Delta j\|_\infty$ by the scalar
+one-sided bound and \eqref{filter}. By the second and fourth moments
+the map $j\mapsto\E H(U)$ is bounded with Lipschitz constant $C\sigma$.
+Choose a fixed ball containing its image, then $\sigma$ small enough
+for $|\sigma j|\le1$ on that ball and strict contraction.
+At the fixed point the means satisfy the homogeneous system with
+diagonal $-\alpha,-\eps b$ and off-diagonal $-r,r$. A solution
+bounded on the past must vanish by contraction. This construction
+works on every interval $(-\infty,t]$ and is unique in the same
+ball there. This proves the consistency and translation assertions.
+
+To couple two paths with different clocks, take $t_1(t)=t$ and
+prescribe the second Brownian increments by
+\[
+ B_2(t_2(t))-B_2(t_2(s))=\int_s^t\sqrt{\theta(v)}\dd B_1(v),
+                    \qquad s<t\le0 .
+\]
+Since $\theta$ is deterministic, these are independent on disjoint
+intervals, centered Gaussian and of variance $t_2(t)-t_2(s)$.
+The second filter kernel in the first clock is
+\[
+ r\theta(s)\exp\left(-\eps b\int_s^t\theta(v)\dd v\right).
+\]
+By \eqref{compareclock} it differs from the first by at most
+$Cr\delta e^{-c\eps(t-s)}$. Hence for $m_p^\Delta=|\Delta U|_p$,
+$r|\Delta V|_p\le m_p^\Delta/b+C_p\delta$. In the difference of
+voltage drifts, change $U$ first at the coefficients of the first
+path to retain the damping $k$. Besides $-r\Delta V$ the remaining
+terms have norm at most $C_p\delta+C\sigma m_2^\Delta$, using the
+moment bounds and polynomial form of $H$. The noise coefficient
+changes by $O(\delta)$. Integrating the It\^o inequality from the
+past as before gives
+\[
+ k(m_p^\Delta)^2\le
+ (m_p^\Delta/b+C_p\delta+C\sigma m_2^\Delta)m_p^\Delta+C_p\delta^2 .
+\]
+Thus $m_p^\Delta\le C_p\delta$. The smallness required of $\sigma$
+in the absorption is independent of $p$.
+
+\step{2}{Cancellation in the filter}
+Let $U^0$ solve the scalar centered equation omitting $-rV$ and with
+$j^0=\E H(U^0)$ on the same noise. Step 1 without recovery gives
+zero mean and $U^0=\st(1)$ in each $L^p$. We show
+\begin{equation}\label{filtered}
+ \mathcal K U^0=\st(1)\quad\text{in } L^p .
+\end{equation}
+Express both filters and processes in the first clock. Replace the
+noise increments up to a time $s$ by independent copies, the same
+copies for both paths, leaving future increments unchanged. Use a
+tilde for the resampled process. For $v\ge s$ the difference
+$U_i^0-\widetilde U_i^0$ solves a homogeneous equation with damping
+$a_i\ge c>0$ given by minus the secant slope including the clock.
+The centering terms are deterministic. As the secant slope is
+polynomial in the states, $\|a_2-a_1\|_p\le C_p\delta$ by Step 1.
+Therefore, decreasing $c$ if needed,
+\begin{equation}\label{resample}
+ \begin{split}
+ \|(U_i^0-\widetilde U_i^0)(v)\|_p&\le C_p e^{-c(v-s)},\\
+ \|\Delta(U^0-\widetilde U^0)(v)\|_p&\le C_p\delta e^{-c(v-s)} .
+ \end{split}
+\end{equation}
+The second equation has initial norm $O(\delta)$ and a source
+bounded by H\"older's inequality applied to $a_2-a_1$ times the
+first resampling difference.
+
+Fix $t$ and let $\mathcal F_s$ be the sigma field of increments up
+to $s$. For $Y$ equal to either filter at $t$ or their difference
+write, for $s=t-j$, $j=0,1,\ldots$,
+\[
+ D_jY=\E[Y\mid\mathcal F_s]-\E[Y\mid\mathcal F_{s-1}].
+\]
+Discard the part of the integral for $v\le s-1$ \emph{before}
+resampling, since it is $\mathcal F_{s-1}$-measurable and has zero
+projection. For the remaining integral the resampled value is
+independent of $\mathcal F_s$, hence the norm of its original
+projection is at most twice the norm of the resampling difference.
+On $[s-1,s]$ use Step 1 and on $[s,t]$ use \eqref{resample}.
+The filter kernels have bound $Cr e^{-c\eps(t-v)}$ and their
+difference has the extra factor $\delta$. Integration yields
+\[
+ \|D_jY\|_p\le C_p r e^{-c'\eps j}
+ \begin{cases}
+  1&\text{for a single filter},\\
+  \delta&\text{for the difference}.
+ \end{cases}
+\]
+For fixed $r$, a centered $Y$ is the $L^p$ sum of the projections.
+Indeed approximation by functions of increments on finite intervals
+gives $\E[Y\mid\mathcal F_s]\to0$ in $L^p$ as $s\to-\infty$.
+Such approximation follows by truncating \eqref{filter} and starting
+the scalar processes in a finite past.
+
+For a finite sum in chronological order the squared $L^p$ norm is
+at most $C_p\sum_j\|D_jY\|_p^2$. To verify this, let $Z$ be the
+preceding partial sum and $D'$ the next increment. Taylor's inequality
+and zero conditional mean give
+\[
+ \E|Z+D'|^p\le\|Z\|_p^p+
+  C_p(\|Z\|_p^{p-2}\|D'\|_p^2+\|D'\|_p^p).
+\]
+Taking the power $2/p$ gives the bound
+$\|Z\|_p^2+C_p'\|D'\|_p^2$ by separating
+$\|Z\|_p\ge\|D'\|_p$ and its complement.
+Since $\sum_{j\ge0}r^2e^{-2c'\eps j}\le C$, this proves
+\eqref{filtered}.
+
+\step{3}{Restoring feedback}
+Let $W=U-U^0$. In either physical clock
+$\dot W=-aW-rV-\sigma(j-j^0)$ with $a\ge k$ given by the secant.
+Factoring $H(U)-H(U^0)$ by $W$ and using \eqref{filtered} gives
+\[
+ |W|_p\le(r|V|_p+C\sigma|W|_p)/k,\qquad
+ |V|_p\le C_p+|W|_p/(rb).
+\]
+Thus $|W|_p\le C_pr$ and $|V|_p\le C_p$. For differences in the first
+clock we similarly have
+\[
+ \begin{split}
+ |\Delta W|_p&\le(r|\Delta V|_p+C\sigma|\Delta W|_p)/k+C_p r\delta,\\
+ |\Delta V|_p&\le C_p\delta+|\Delta W|_p/(rb).
+ \end{split}
+\]
+Indeed the change of the secant coefficient has $L^{2p}$ norm
+$O(\delta)$ multiplying $W=O(r)$ in that norm. The factorization
+gives $|\Delta(j-j^0)|\le C|\Delta W|_2+Cr\delta$. The clock change
+costs $O(r\delta)$ in the drift and the filter kernel difference
+applied to $W$ costs $O(\delta)$. Absorption proves \eqref{mom}.
+\end{proof}

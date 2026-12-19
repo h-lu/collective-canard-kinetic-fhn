@@ -1,0 +1,185 @@
+\section{Why the returning variance decreases}\label{sec:sign}
+
+We prove Lemma~\ref{lem:sign}. Extending an excursion adds a small
+interval at each end of \eqref{Tlim}. The two intervals occur at
+equal height. We pair them to compare their effect with the weighted
+average already accumulated by the trajectory.
+
+\subsection{Smoothness at zero amplitude}
+The signed square root of height gives a symmetric interval. For small $D\ge0$ let $s=z\sqrt{\phi_D(z)/z^2}$ with
+the removable value at zero. Its inverse $z_D(s)$ is smooth and
+increasing. The endpoints are $\pm A$, $A=\sqrt{\phi_D(R)}$. Put
+\[
+ h_D(s)=\Gamma_D(z_D(s))z_D'(s),\qquad J_D(s)=\int_0^s h_D(u)\dd u.
+\]
+Solving \eqref{Tlim} by an integrating factor gives the common
+endpoint value
+\[
+ T_b=\frac{\int_{-1}^1 e^{J_D(Av)}h_D(Av)\Theta_D(z_D(Av))\dd v}
+           {\int_{-1}^1 e^{J_D(Av)}h_D(Av)\dd v}.
+\]
+This is smooth in $D,A$ and even in $A$ near zero. Propagation from
+$-A$ to zero gives
+\[
+ \tau_D(R)=e^{J_D(-A)} T_b+
+   \int_{-A}^0 e^{J_D(s)}h_D(s)\Theta_D(z_D(s))\dd s .
+\]
+At $A=0$ its derivative in $A$ is
+$-h_D(0)\Theta_D(0)+h_D(0)\Theta_D(0)=0$. Since
+$A=R\sqrt{\phi_D(R)/R^2}$, $\partial_R\tau_D/R$ extends smoothly
+to $R=0$. It therefore suffices by compactness to prove
+\eqref{taudiff} at $D=0$ with constants uniform in $0<R\le R_{\rm b}$.
+
+\subsection{An endpoint derivative at zero diffusivity}
+In this subsection and the next, drop the subscript zero on
+$z_D,\Theta_D,h_D,J_D$. Thus $s=z\sqrt{1-z/3}$,
+$A=R\sqrt{1-R/3}<2/\sqrt3$ and
+\begin{equation}\label{h}
+ g(z)=\frac1{K-2z+z^2},\quad
+ \Theta(z)=\frac{g(z)^2}{b+g(z)},\quad
+ h(s)=\frac{4s(b+g(z(s)))}{z(s)-bs^2}.
+\end{equation}
+Normalize the target by $Q(s)=(bK^3/2)(\Theta(z(s))-\Theta(0))$.
+Let $W'=h(Q-W)$ with $W(-A)=W(A)=W_b(A)$, and write
+$W_0(A)=W(0)=(bK^3/2)(\tau_0(R)-\Theta(0))$.
+The endpoint value and the paired target are
+\begin{equation}\label{Wb}
+ W_b=\frac{\int_{-A}^A e^{J(s)}h(s)Q(s)\dd s}
+           {\int_{-A}^A e^{J(s)}h(s)\dd s},\qquad
+ Q_e(s)=\frac{h(s)Q(s)+h(-s)Q(-s)}{h(s)+h(-s)}.
+\end{equation}
+Differentiating the propagation from $0$ to $A$ and then from
+$-A$ to $0$ gives, respectively,
+\[
+ \begin{aligned}
+ W_b'&=e^{-J(A)} W_0'+h(A)(Q(A)-W_b),\\
+ W_0'&=e^{J(-A)}[W_b'+h(-A)(Q(-A)-W_b)] .
+ \end{aligned}
+\]
+Hence
+\begin{equation}\label{Wd}
+ (1-e^{J(-A)-J(A)})W_0'
+ = e^{J(-A)}(h(A)+h(-A))(Q_e(A)-W_b).
+\end{equation}
+Since $W_b,Q_e$ are smooth and even near zero with equal value
+there, $|W_b-Q_e(A)|\le C A^2$. The issue is the strict lower
+bound of that order.
+
+\subsection{Comparing the contributions at equal heights}
+We first compute the asymmetry of the cubic roots, then estimate
+the changes due to finite $K$ and the exponential weights in
+\eqref{Wb}.
+
+\step{1}{The two roots}
+For $0<s\le A$ put $u=z(s)$, $l=-z(-s)$ and $t=u-l$.
+Equality of heights gives
+\begin{equation}\label{roots}
+ 3t=u^2-ul+l^2,\qquad ul=t(3-t),\qquad s^2=ul(1-t/3).
+\end{equation}
+In particular $0<l<u<2$, $l<1$.
+Since $2t<u^2+l^2$, we have $\dd l/\dd u=u(2-u)/(l(2+l))<1$.
+Thus $t$ increases and $0<t<1$, using $l=1$ at $u=2$.
+
+Write $j(z)=2z-z^2$, $j_+=j(u)$, $j_-=j(-l)$ and
+$p=h(s)/(h(s)+h(-s))$. Let $p_0$ be the same ratio with $b+g$
+replaced by $b$ in \eqref{h}. Then $p_0=(l+bs^2)/(u+l)$ and
+\begin{equation}\label{je}
+ j_e(s)=p_0 j_++(1-p_0)j_-
+       =ul\big[b(1-t/3)(2-t)-1\big].
+\end{equation}
+This decreases since $b<1/2$, $0<t<1$ and $ul$ increases.
+We also have
+\begin{equation}\label{jdiff}
+ \begin{gathered}
+ 0\le j_+\le 2s,\qquad 0\le-j_-\le(3\sqrt3/2)s,\\
+ \tfrac52\le (j_+-j_-)/s
+          =\frac{3(2-t)\sqrt{4-t}}{3-t}\le4 .
+ \end{gathered}
+\end{equation}
+The first bounds follow by dividing by $s$ on each branch. The
+last ratio follows from \eqref{roots} and decreases on $[0,1]$.
+
+\step{2}{Finite coupling}
+We have $Q(s)=F_K(j(z(s)))$ with
+\[
+ F_K(q)=\frac{K^3}{2}\int_0^1
+  \big[(K-q+v/b)^{-2}-(K+v/b)^{-2}\big]\dd v .
+\]
+For $-3\le q\le1$, $K\ge128$, $b>0.49$,
+\[
+ \begin{gathered}
+ \tfrac78\le (K/(K+3+1/b))^3\le F_K'(q)\le(K/(K-1))^3\le1.03,\\
+ 0<F_K''(q)\le 3K^3/(K-1)^4\le3.1/K .
+ \end{gathered}
+\]
+The two rates satisfy
+\begin{equation}\label{hranges}
+ \tfrac53\le h(s)\le\tfrac52,\qquad
+ \tfrac43\le h(-s)\le\tfrac{21}{10}.
+\end{equation}
+Indeed let $v=\sqrt{1-z/3}$. Then
+$h=4(b+g)v/(1-3bv^2+3bv^4)$ with
+$0.499<b+g<0.508$ by \eqref{range} and $-3\le j\le1$.
+On $1/\sqrt3\le v\le1$ the ratio $v/(1-3bv^2+3bv^4)$
+increases in $b$ and its derivative in $v$ has the sign of
+$1+3bv^2-9bv^4$. Its minimum is at an endpoint for $b=0.49$
+as a lower bound, and its upper bound for $b=1/2$ occurs at
+$v^2=2/3$. On $1\le v\le2/\sqrt3$ the ratio decreases in $v$
+and is nonincreasing in $b$. These endpoint bounds give \eqref{hranges}.
+
+In particular $p\ge2/5$ and $p(1-p)\ge2/9$. Since
+$g(u)-g(-l)=(j_+-j_-)g(u)g(-l)$,
+\[
+ 0\le p-p_0=
+ \frac{p_0(1-p_0)(g(u)-g(-l))}
+      {b+p_0g(u)+(1-p_0)g(-l)}
+ \le\frac{j_+-j_-}{4b(K-1)^2}.
+\]
+Taylor's inequality for the convex $F_K$ together with
+\eqref{jdiff} gives
+\begin{equation}\label{finite}
+ \begin{split}
+ 0&\le Q_e(s)-F_K'(0)j_e(s)\\
+  &\le \left[\frac{1.03\cdot16}{4b(K-1)^2}
+    +\frac{3.1}{2K}\left(\frac25\,4+\frac35\,\frac{27}4\right)\right]s^2
+  \le \frac9K s^2 .
+ \end{split}
+\end{equation}
+
+\step{3}{The exponential weights}
+Let $Q_w(s)$ be the paired average using weights
+$e^{J(s)}h(s),e^{J(-s)}h(-s)$. Since
+$\Delta J=J(s)-J(-s)\ge3s$, the weight of $Q(s)$ increases from
+$p$ by
+\[
+ \frac{p(1-p)(e^{\Delta J}-1)}{p e^{\Delta J}+1-p}
+ \ge p(1-p)(1-e^{-3s}).
+\]
+Concavity gives $1-e^{-3s}\ge4s/5$ on $[0,2/\sqrt3]$.
+Thus \eqref{jdiff} and $F_K'\ge7/8$ imply
+\[
+ Q_w(s)-Q_e(s)\ge \frac29\frac45\frac78\frac52 s^2
+                        =\frac7{18}s^2 .
+\]
+The weight of a pair is $w(s)=e^{J(s)}h(s)+e^{J(-s)}h(-s)$.
+For $0\le v\le s\le A$ we have $w(v)\le3w(s)$ by
+\eqref{hranges} and monotonicity of $J$. Hence
+\[
+ \frac{\int_0^A s^2 w(s)\dd s}{\int_0^A w(s)\dd s}\ge A^2/5 .
+\]
+Indeed split the integral of $(s^2-A^2/5)w$ at $A/\sqrt5$.
+On the negative part bound $w$ above by three times its minimum
+on the positive part. After division by that minimum and $A^3$
+the lower bound is $1/3-1/5-4/(15\sqrt5)>0$.
+
+Since $j_e(s)\ge j_e(A)$ by \eqref{je}, averaging the bound
+for $Q_w-Q_e$ and
+using \eqref{finite} gives
+\[
+ W_b-Q_e(A)\ge(7/90-9/K)A^2>0.
+\]
+The coefficient of $W_0'$ in \eqref{Wd} is comparable to $A$,
+while $A\asymp R$ and $\dd A/\dd R$ has positive upper and lower
+bounds for $R\le R_{\rm b}<2$. Thus $-\tau_0'(R)\asymp R$,
+completing the proof of Lemma~\ref{lem:sign}.
+

@@ -1,0 +1,349 @@
+\section{Stability of fast equilibria and growth of perturbations}\label{sec:repulsion}
+
+Orbital instability does not identify which part of a cycle is a
+canard. To prove Theorem~\ref{thm:fast} we compare the law at each
+point on the rise with an equilibrium of the fast equation. We then
+measure the growth of deviations from the entire periodic orbit on
+the middle interval.
+
+\subsection{Frozen recovery with an arbitrary marginal}
+For constant input $s$ denote the stationary voltage law for drift
+$s-kv-v^3/3$ and diffusivity $D$ by $P_{s,D}$, its mean by $m_D(s)$
+and a stationary process by $Z_s(t)$. At $D=0$ use the constant root
+$v_0$ of $kv_0+v_0^3/3=s$. With common two-sided noise the processes
+can be obtained by starting at zero in the remote past. Contraction
+at rate $k$ and bounded second moments give convergence, and
+\begin{equation}\label{scalarbound}
+ |Z_s-Z_{\tilde s}|\le |s-\tilde s|/k,\qquad
+ 0<m_D'(s)=\Var_{P_{s,D}}(v)/D\le 1/k\quad(D>0).
+\end{equation}
+One may first use rational inputs and then extend by continuity.
+The derivative follows from \eqref{gibbs} with $Kx-y=s$. It
+extends jointly continuously to $D=0$ on compact input sets since
+$(v-v_0)/\sigma$ has density \eqref{tilt} with $x=v_0$, $h=0$.
+
+Let $\zeta$ be any recovery law with finite second moment. The fast
+equilibria with this marginal are exactly
+\begin{equation}\label{fiber}
+ \begin{split}
+ \Pi_{\hat x,D,\zeta}(\dd v,\dd w)&=P_{K\hat x-w,D}(\dd v)\zeta(\dd w),\\
+ F_\zeta(\hat x)&=\int m_D(K\hat x-w)\zeta(\dd w)-\hat x=0 .
+ \end{split}
+\end{equation}
+Indeed, conditional on recovery, stationarity with fixed mean gives
+invariance of the scalar law, first at rational times outside one null
+set, then at every time by continuity. Conversely $F_\zeta=0$ gives
+exactly the required mean.
+
+At $y=\Phi_D(x_*)$ we have
+\begin{equation}\label{Fsign}
+ F_{\delta_y}'(x_*)=\Phi_D'(x_*)m_D'(Kx_*-y)
+\end{equation}
+by differentiating $m_D(Kx-\Phi_D(x))=x$. On either compact interval
+in Theorem~\ref{thm:fast} this has fixed sign and magnitude bounded
+below. The same holds near $x_*$ for $F_\zeta'$ when
+$\Delta=\W(\zeta,\delta_y)$ is small. To see this, use uniform
+continuity of $m_D'$ on $|w-y|\le d$ with $d$ small and
+\eqref{scalarbound} on the tail of mass at most $\Delta^2/d^2$.
+Also $|F_\zeta(x_*)|\le\Delta/k$. Thus a unique nearby root exists
+and, by coupling the conditional voltages as in \eqref{scalarbound},
+\begin{equation}\label{root}
+ |\hat x-x_*|+
+ \W(\Pi_{\hat x,D,\zeta},\Pi_{x_*,D,\delta_y})\le C\Delta .
+\end{equation}
+
+On the rising arc of the periodic solution, take $\zeta=\Law(Y)$.
+Then $\Delta\le Cr\sigma$. Since $y=\Phi_D(x)+O(\eps)$ and
+$|\Phi_D'|$ is bounded below there, $\Phi_D(x_*)=y$ has a nearby
+root with $|x_*-x|\le C\eps$. By Proposition~\ref{prop:history}
+the voltage law differs from $P_{Kx-\Phi_D(x),D}$ by at most
+$Cr\sigma$ in $\W$. Coupling to constant recovery, then using
+\eqref{scalarbound}, \eqref{root} and $\eps\le Cr\sigma$, proves
+both tracking estimates. On an interval $[z_1,z_2]$ in the theorem
+the elapsed slow time tends to
+$\int_{z_1}^{z_2} B_{\Ds}(z)^{-1}\dd z$ by the velocity estimate.
+
+\subsection{Response to a voltage perturbation}
+An increase in the population mean raises the input to each cell
+by $K$ times that increase. We will check whether the resulting
+mean response is larger or smaller than the original change.
+For $\tau\ge0$ put
+\begin{equation}\label{kernel}
+ P(s,\tau;D)=\E\exp\left(-\int_{-\tau}^0(k+Z_s(u)^2)\dd u\right).
+\end{equation}
+Then $0<P(s,\tau;D)\le e^{-k\tau}$ and
+\begin{equation}\label{kernelder}
+ m_D'(s)=\int_0^\infty P(s,\tau;D)\dd\tau .
+\end{equation}
+Indeed subtract the synchronously driven equations at $s+h,s$,
+divide by $h$ and integrate from the infinite past. The damping is
+$k+(Z_{s+h}^2+Z_{s+h}Z_s+Z_s^2)/3\ge k$. The formula follows from
+\eqref{scalarbound} by dominated convergence. The kernel is jointly
+continuous. For a change of noise amplitude, It\^o's formula for
+the squared synchronous difference gives a stationary mean square
+bound $|\Delta\sigma|^2/k$. Together with \eqref{scalarbound} this
+suffices on bounded inputs and lags.
+
+For \eqref{fiber} let $P_\zeta(\tau)=\int P(K\hat x-w,\tau;D)\zeta(\dd w)$.
+Then by \eqref{kernelder},
+\begin{equation}\label{gain0}
+ K\int_0^\infty P_\zeta(\tau)\dd\tau=1+F_\zeta'(\hat x).
+\end{equation}
+For the nearby equilibria in \eqref{root}, \eqref{Fsign} and
+continuity give a gain strictly below one on the left and above
+one in the middle. In general the means alone
+do not determine the gain. At $D=0$ the equilibrium concentrated
+at $(0,0)$ has gain $K/k>1$. Giving equal mass to the two points
+$(\pm2,\mp(2k+8/3))$ also gives an equilibrium by \eqref{fiber},
+with the same means and gain $K/(k+4)<1$.
+
+To use the kernel in the nonlinear equation, couple two solutions
+of \eqref{sde} with identical noise. Write $A_1=\widetilde X-X$,
+$A_2=\widetilde Y-Y$, $S=\E A_1$. Subtraction gives
+\begin{equation}\label{secant}
+ \begin{gathered}
+ \dot A_1=-a_{12}A_1+KS-A_2,\qquad
+ \dot A_2=\eps(A_1-bA_2),\\
+ a_{12}=k+(\widetilde X^2+\widetilde X X+X^2)/3,\qquad
+ Q(t,s)=\exp\left(-\int_s^t a_{12}(v)\dd v\right).
+ \end{gathered}
+\end{equation}
+In particular for $u\le t$,
+\begin{equation}\label{volterra}
+ S(t)=\E[Q(t,u)A_1(u)]
+ +\int_u^t\left(K\E Q(t,s)S(s)-\E[Q(t,s)A_2(s)]\right)\dd s .
+\end{equation}
+The following comparison turns an integral greater than one into
+growth even with the negative feedback through recovery.
+
+\begin{lemma}\label{lem:gain}
+Suppose $A_1(0)=h>0$, $A_2(0)=0$ and $\E a_{12}\le C$ on $[0,T]$.
+Let $0<g_0\le g(t)\le g_1$ be continuous, $G(t)=\int_0^t g(s)\dd s$.
+If for fixed $l,\delta>0$
+\begin{equation}\label{lowerkernel}
+ K\int_{t-l}^t e^{G(s)-G(t)}\E Q(t,s)\dd s
+              \ge1+\delta\qquad(l\le t\le T),
+\end{equation}
+then for sufficiently small $\eps\ge0$, uniformly in $T,h$,
+\[
+ S(t)\ge c h e^{G(t)},\qquad |A_2(t)|\le C'\eps S(t).
+\]
+\end{lemma}
+\begin{proof}
+Put $M(t)=e^{G(t)}\max_{0\le s\le t}e^{-G(s)}S(s)$, so that
+$M(s)\le e^{-g_0(t-s)}M(t)$ for $s\le t$. While $S\ge0$ let
+$B_j=\sup_{s\le t}|A_j(s)|/M(s)$. Integration of \eqref{secant}
+gives, pathwise,
+\[
+ B_2\le\eps B_1/g_0,\qquad B_1\le1+(K+B_2)/(k+g_0).
+\]
+Hence $|A_1|\le CM$ and $|A_2|+A_1^-\le C\eps M$, since $KS\ge0$.
+
+Suppose $t$ is the first time $S(t)=cM(t)$ with $0<c<1$ small,
+and $u$ is the last time before $t$ at which $S(u)=M(u)$.
+Then $M(s)=e^{G(s)-G(t)}M(t)$ for $u\le s\le t$.
+If $t-u\ge l$, \eqref{volterra} from $t-l$ and \eqref{lowerkernel}
+give $S(t)\ge[c(1+\delta)-C\eps]M(t)$.
+If $t-u<l$, use \eqref{volterra} from $u$.
+Since $\E A_1^+(u)\ge M(u)$ and $A_1^+(u)\le CM(u)$, Jensen's
+inequality under the probability measure weighted by $A_1^+(u)$
+gives
+\[
+ \E[Q(t,u)A_1^+(u)]\ge M(u)e^{-Cl}
+                         \ge M(t)e^{-(C+g_1)l}.
+\]
+The expected integrated damping under this measure is at most $Cl$
+by the bound on $\E a_{12}$. All negative contributions cost at most
+$C\eps M(t)$. Taking $c$ smaller than half the last exponential,
+then $\eps$ small, excludes both cases. Thus $S\ge cM$.
+\end{proof}
+
+\subsection{Testing stability at fixed marginal}\label{sec:fiber-stability}
+Take $\eps=0$, with $X,Y$ stationary as in \eqref{fiber}, and couple
+with identical recovery so $A_2=0$. While $\|A_1\|_2\le d\le1$
+we have, for $0\le\tau\le\min(l,t)$,
+\begin{equation}\label{comparefast}
+ |\E Q(t,t-\tau)-P_\zeta(\tau)|\le Cld .
+\end{equation}
+Indeed $a_{12}=k+X^2+XA_1+A_1^2/3$, and the exponential is
+Lipschitz on the negative axis. Both kernels are bounded by
+$e^{-k\tau}$ for longer lags.
+
+In the middle, by \eqref{gain0} we can take a small positive constant
+$g$, then $l$ large and $d$ small to obtain \eqref{lowerkernel}.
+For an initial voltage translation by $h>0$, Lemma~\ref{lem:gain}
+gives $S(t)\ge ch e^{gt}$ while $\|A_1\|_2\le d$. Remaining in a
+sufficiently small $\W$ neighborhood would keep $S$ small and thus
+$|A_1(t)|\le h+(K/k)\sup_{s\le t}|S(s)|\le d$ for all time, a
+contradiction.
+
+On the left choose $0<g<k$ small, $l$ large and $d$ small so that,
+by \eqref{gain0} and \eqref{comparefast},
+\[
+ K\int_0^t e^{g\tau}\E Q(t,t-\tau)\dd\tau\le1-\delta
+\]
+for some $\delta>0$ while $\|A_1\|_2\le d$.
+Taking a weighted supremum in \eqref{volterra} yields
+$\sup_{s\le t}e^{gs}|S(s)|\le\|A_1(0)\|_2/\delta$.
+Hence $\|A_1(t)\|_2\le C e^{-gt}\|A_1(0)\|_2$ by \eqref{secant}.
+For small initial norm the estimate persists by continuity.
+
+Small initial $\W$ distance with the same recovery marginal suffices.
+Indeed, in a coupling with identical recovery, $\|A_1(0)\|_2$ is
+bounded by the two second moment norms, uniformly for initial
+$\W$ distance at most one. At a large fixed time $t_0$ we have
+\[
+ \|A_1(t_0)\|_2\le e^{-kt_0}\|A_1(0)\|_2
+                   +(K/k)\sup_{s\le t_0}|S(s)|.
+\]
+For any prescribed small bound first choose $t_0$ large, then take
+the initial $\W$ distance small by Lemma~\ref{lem:flow}. This gives
+Lyapunov stability and convergence in $\W$.
+
+At one and the same middle equilibrium, translations and dilations
+can have opposite effects. Take $a=a_0$, fix $1<R\le\Rm$ and let
+$D=D_\eps(R)>0$. For small $\eps$, symmetry and \eqref{Phi} give
+$\Phi_D(0)=0$ and $\Phi_D'(0)>0$. Thus
+$\Pi=P_{0,D}\otimes\delta_0$ is a fast equilibrium with gain
+greater than one by \eqref{Fsign} and \eqref{gain0}. It occurs
+in the comparison with concentrated recovery in
+Theorem~\ref{thm:fast}. Indeed $\xf(D)\to-1$, so the rise passes
+through a fixed small neighborhood of $x=0$ in the interior of the
+middle arc. At its two ends $y=\Phi_D(x)+O(\eps)$ has opposite
+signs, and at a crossing of $y=0$ the nearby root is zero.
+
+Now freeze recovery at zero. A small positive translation of
+$\Pi$ leaves a fixed neighborhood under the fast flow. Instead,
+let $\mu_0$ be the law obtained from $\Pi$ by $v\mapsto(1+h)v$,
+$0<h<1$. It differs from $\Pi$ since $D>0$. By reflection
+symmetry and uniqueness, both voltage means stay zero.
+With an optimal initial coupling and common noise we have
+$S=A_2=0$ in \eqref{secant}. Since $a_{12}\ge k$,
+\[
+ \W(\mu_t,\Pi)\le e^{-kt}\W(\mu_0,\Pi).
+\]
+Both perturbations preserve the recovery marginal $\delta_0$.
+
+\subsection{Expansion relative to the entire orbit}
+We give the exact logarithmic rate for the moving passage. For
+$x=\xf(D)+z$, $0<z\le\Rm$, define $\gamma_D(z)$ by
+\begin{equation}\label{gamma}
+ K\int_0^\infty e^{-\gamma_D(z)\tau}
+             P(Kx-\Phi_D(x),\tau;D)\dd\tau=1 .
+\end{equation}
+There is a unique positive root by \eqref{gain0} and strict decrease
+of the integral to zero. It is continuous and uniformly positive
+on compact interior intervals. At $D=0$, $\gamma_0(z)=\phi_0'(z)$.
+
+Fix $0<z_1<z_2<R$ on the rise, with entry at time zero, exit
+at $t_\eps$ and entry law $\mu_0$. For the flow $\Psi_t$ of
+\eqref{fp} put
+\begin{equation}\label{gain}
+ G_\eps=\limsup_{\nu\to\mu_0,\ \nu\notin\cO}
+ \frac{\dist(\Psi_{t_\eps}\nu,\cO)}{\dist(\nu,\cO)},\qquad
+ \dist(\nu,\cO)=\min_{\mu\in\cO}\W(\nu,\mu).
+\end{equation}
+By comparing with the nearest phase at each end in \eqref{gain},
+we measure growth transverse to the orbit.
+\begin{proposition}\label{prop:rate}
+For a fixed middle interval as above,
+\[
+ \eps\log G_\eps=\int_{z_1}^{z_2}\frac{\gamma_{\Ds}(z)}{B_{\Ds}(z)}
+                           \dd z+o(1).
+\]
+The same logarithmic rate holds if one takes the lower limit
+as $h\downarrow0$ along initial voltage translations by $h$.
+\end{proposition}
+
+\begin{proof}
+We first compare the kernels, then control perturbations and finally
+allow for a change of phase.
+
+\step{1}{The kernel on bounded lags}
+Enlarge the interval slightly inside $(0,R)$. While
+$\|A_1\|_2\le d\le1$ throughout the passage, for $0\le\tau\le l$
+within it,
+\begin{equation}\label{compareact}
+ |\E Q(t,t-\tau)-P(Kx(t)-\Phi_D(x(t)),\tau;D)|
+                  \le C_l(d+r).
+\end{equation}
+The replacement of $a_{12}$ by $k+X^2$ costs $C_l d$ as in
+\eqref{comparefast}. At $t-\tau$ couple $X$ to a stationary
+voltage at input $Kx(t)-\Phi_D(x(t))$ with $L^2$ cost $C_l r$
+by Proposition~\ref{prop:history}, \eqref{scalarbound} and
+$|\dot x|\le C\eps$. With identical future increments, the $L^2$
+input difference stays bounded by $C_l r$ since
+$\|Y-y\|_2\le Cr\sigma$ and $y=\Phi_D(x)+O(\eps)$. Contraction
+gives the same order for the voltage difference, proving
+\eqref{compareact}.
+
+Choose $0<\alpha<\frac12\min\gamma_D$ on the enlarged interval,
+uniformly for small $D$, and put $g_\pm(t)=\gamma_D(z(t))\pm\alpha$,
+$G_\pm(t)=\int_0^t g_\pm(s)\dd s$. In \eqref{gamma}, changing
+the rate by $\pm\alpha$ gives a uniform strict gap below or above
+one. Take $l$ large enough that the tail bounded by
+$K\int_l^\infty e^{-k\tau}\dd\tau$ is smaller than a quarter of
+both gaps. On shorter lags the oscillation of $\gamma_D(z(t))$
+is $o(1)$ by continuity and $|\dot z|\le C\eps$. By
+\eqref{compareact}, for $d,\eps$ sufficiently small,
+\eqref{lowerkernel} holds with $G_-$ and
+\begin{equation}\label{upperkernel}
+ K\int_0^t e^{G_+(s)-G_+(t)}\E Q(t,s)\dd s\le1-\delta
+                       \qquad(0\le t\le t_\eps).
+\end{equation}
+For each fixed $\eps$ the required smallness in the coupling holds
+up to $t_\eps$ for sufficiently small initial perturbations by the
+coupling estimate \eqref{sync}. The allowed size can
+shrink with $\eps$.
+
+\step{2}{Estimates in the coupling}
+For voltage translations, Lemma~\ref{lem:gain} gives
+$S(t_\eps)\ge ch e^{G_-(t_\eps)}$ and
+$|\E A_2(t_\eps)|\le C\eps S(t_\eps)$. For any initial perturbation
+with coupled $L^2$ norm $h$, let $M_1,M_2,M_S$ be the suprema of
+$\|A_1\|_2,\|A_2\|_2,|S|$ weighted by $e^{-G_+}$. From
+\eqref{secant}, \eqref{volterra} and \eqref{upperkernel},
+\[
+ M_2\le h+C\eps M_1,\quad M_1\le h+C(M_S+M_2),\quad
+ M_S\le h+(1-\delta)M_S+C M_2 .
+\]
+The first inequality uses $\inf g_+>0$. Absorbing the terms
+containing $\eps$ gives $M_1+M_2\le C_\alpha h$.
+
+\step{3}{Distance from the orbit}
+At entry and exit, each pair of means occurs at just one phase.
+Indeed the rise is strictly increasing in $z$, and on the fall
+$n=\phi_D(R)+O(\eps(1+\log N))$ stays strictly above the rising
+values there. On the enlarged rising interval
+\[
+ \frac{\dot y}{\dot x}
+  =\frac{Q_D(z)+O(\eps)}{p/\eps}
+\]
+lies between two fixed positive constants $c_1,C_1$. Thus the
+translated initial law is off the orbit for small $h$. Its initial
+distance is at most $h$. At exit the recovery gap at the perturbed
+voltage is at least $(c_1-C\eps)S(t_\eps)$. Dividing this by
+$\sqrt{1+C_1^2}$ gives a lower bound for the distance to the
+local graph of means. The remaining mean curve is compact and disjoint
+from the exit point. Since $\W$ dominates distance between means,
+the final orbit distance is at least $c S(t_\eps)$ for small $h$.
+
+For the upper bound start the reference solution at a nearest phase
+to $\nu$ and couple optimally there. As $\nu\to\mu_0$ this phase
+tends to zero modulo the period by uniqueness at entry. For fixed
+$\eps$ its passage of duration $t_\eps$ remains in the enlarged
+interval, and its integral of $g_+$ tends to $G_+(t_\eps)$.
+The same estimates therefore give
+\[
+ c_\alpha e^{G_-(t_\eps)}\le G_\eps\le C_\alpha e^{G_+(t_\eps)} .
+\]
+The lower bound holds for the lower limit along translations.
+Since $\eps\dd t=\dd z/(p/\eps)$, $p/\eps=B_{\Ds}(z)+o(1)$ on
+the arc and $D-\Ds=O(\eps)$, the result follows by taking logarithms,
+multiplying by $\eps$ and sending $\alpha$ to zero after $\eps$.
+\end{proof}
+
+The positive integral in Proposition~\ref{prop:rate} gives the
+asserted expansion. Together with the tracking and fixed-marginal
+estimates, this proves Theorem~\ref{thm:fast} subject to
+Proposition~\ref{prop:history}.

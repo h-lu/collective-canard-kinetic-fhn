@@ -1,0 +1,373 @@
+\section{Constructing a mean path for given forcing}\label{sec:velocities}
+
+We turn to the proof of Proposition~\ref{prop:history}. A forward
+shooting method would have to follow an unstable segment for time
+of order $1/\eps$. Instead we start at the turns and solve
+\emph{towards} the two crossings of zero, even where this means
+going backwards in time. We first solve \eqref{acc} for prescribed
+functions $J$. Sections~\ref{sec:response} and \ref{sec:lag}
+will return the forcing produced by the law on this path.
+
+\subsection{Velocity as a function of position}
+On excursion $i$ keep $R_{i+1},R_i$ as prescribed in \eqref{box}.
+We adjust the trial values of $L_i$ and $\lambda_i$. Suppressing
+$i$ on those two variables, write
+\begin{equation}\label{trials}
+ L=L_D(R_{i+1}) e^\vartheta,\qquad |\vartheta|\le\log(1.05),\qquad
+ \tfrac12\lambda_{\rm c}\le\lambda\le\tfrac32\lambda_{\rm c}.
+\end{equation}
+On each piece put
+\[
+ z=\sg\rho,\quad \rho=E(1-u),\quad 0\le u\le1,\qquad
+ E=\begin{cases}
+ L&(\sg=-1),\\
+ R_i&(\sg=1,\text{ rise}),\\
+ R_{i+1}&(\sg=1,\text{ fall}).
+ \end{cases}
+\]
+Thus $\sg$ is the sign of $z$ and $u$ runs from the turn to the
+crossing. On the rise use $p=\eps v$, on the fall $p=-P$, with
+positive $v,P$ off the turns. Write $a_\sg=\sg\phi_D'(\sg\rho)$,
+$q_\sg=\sg Q_D(\sg\rho)$. The four equations from \eqref{acc} are
+\begin{equation}\label{speeds}
+ \begin{split}
+ \eps v v_u&=E[-a_\sg v+q_\sg+\sg\eps(bv-\lambda)-\sg J/\eps],\\
+ P_u&=E\left[a_\sg-\sg b\eps+
+           \frac{\eps q_\sg-\sg\eps^2\lambda-\sg J}{P}\right].
+ \end{split}
+\end{equation}
+For example, on the right rising piece $\dot u=-\eps v/E$,
+so $\dot p=-\eps^2 v v_u/E$. This piece is integrated backwards
+from the final maximum. All four speeds start at zero at $u=0$.
+Matching and time are given by
+\begin{equation}\label{clock}
+ v_+(1)=v_-(1),\qquad P_+(1)=P_-(1),\qquad
+ |\dd t|=E|\dd u|/|p|.
+\end{equation}
+
+The following weights describe the square-root start, the slow
+velocity on the rise and the larger speed on the fall. The last
+weight also allows a short interval of higher acceleration near a turn.
+Use the same $N=R^2/\eps$ throughout the history and put
+\begin{equation}\label{weights}
+ \begin{gathered}
+ V_E=\min(1,E\sqrt u/r),\qquad W_E=E^2u+rE\sqrt u,\\
+ \begin{array}{c|cc}
+    &\omega&\Omega\\ \hline
+  \text{rise}&\eps&\eps^2+\eps R e^{-c_{\rm t}Nu}\\
+  \text{fall}&\eps+R^2u&(R+\eps)\omega .
+ \end{array}
+ \end{gathered}
+\end{equation}
+We fix a small constant $c_{\rm t}>0$ independently of $\eps$.
+Allow a continuous $J$ on each separate closed piece,
+with $\|J\|_\Omega:=\sup |J|/\Omega\le h$ for a small fixed $h$.
+The supremum includes all indices. To compare two data sets
+on excursion $i$, use
+\begin{equation}\label{sizes}
+ \begin{split}
+ d_x&=\|\Delta\xi\|_\infty+|\Delta\vartheta|+|\Delta\lambda|,\\
+ d_J&=\|\Delta J\|_\Omega,\qquad
+ d=d_x+|\Delta D|+d_J .
+ \end{split}
+\end{equation}
+In this section $\st$ uses $d$ in Definition~\ref{def:Lip}.
+The constants may depend on $c_{\rm t}$ and are independent of
+$h,D_{\max},\eps_0$ once these are small enough. In fitting the
+crossings we will need small Lipschitz constants in the two trial
+parameters. The Lipschitz constant with respect to $D$ need only
+be bounded.
+
+\subsection{Uniform control at the turns and the fold}
+We record the velocity and acceleration estimates together since
+both enter the response of the voltage law.
+\begin{lemma}\label{lem:speeds}
+Fix a sufficiently small $c_{\rm t}>0$. For this choice take
+$h,D_{\max},\eps_0$ sufficiently small. With zero initial speeds,
+\eqref{speeds} has unique positive solutions on $0<u\le1$, with
+squares continuously differentiable up to the turns. They satisfy
+\begin{equation}\label{boundspeed}
+ \begin{gathered}
+ v\asymp V_E,\qquad P\asymp W_E,\qquad P\le 7W_E,\qquad
+ \dot p=\st(\Omega),\\
+ |\Delta\log v|+|\Delta\log P|\le Cd,\qquad
+ v-B_D(z)=\st\left(e^{-c_{\rm t}Nu}+\frac{\eps}{\rho+r}\right).
+ \end{gathered}
+\end{equation}
+At $u=0$ the logarithmic differences mean the one-sided limits
+of $\log(v_2/v_1)$ and $\log(P_2/P_1)$.
+For $e_P=P-[\phi_D(\sg E)-\phi_D(z)]$,
+\begin{equation}\label{equale}
+ \begin{split}
+ |e_P|&\le C[\eps(1+\log N)+h R^2],\\
+ |\Delta e_P|&\le C\{[\eps(1+\log N)+h R^2](d_x+|\Delta D|)
+                                                   +R^2 d_J\}.
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each squared speed $Y$ satisfies $Y'=a_1(u)+a_2(u)\sqrt Y$ with
+continuous coefficients and $a_1(0)>0$ since $q_\sg\asymp E$ at
+the turn and $|J(0)|\le h\eps(R+\eps)$. Extending the square root
+by zero on the negative axis gives local existence by the continuous
+ODE existence theorem. Since $Y/u\to a_1(0)>0$, the speed ratios
+have positive limits. The divided difference of square roots is
+$O(u^{-1/2})$, giving uniqueness. We prove the
+estimates separately on the rise and fall.
+
+\step{1}{Rise from a turn}
+Put $N_E=E^2/\eps\asymp N$. For $0\le u\le1/2$ we have
+\[
+ v v_u=N_E(q-\widetilde a v),\qquad
+ q=\frac{q_\sg-\sg\eps\lambda-\sg J/\eps}E,\qquad
+ \widetilde a=\frac{a_\sg-\sg b\eps}E .
+\]
+Both coefficients stay in a compact positive interval by
+\eqref{BQ} and \eqref{weights}. Small and large multiples of
+$\sqrt{N_Eu}$ bound $v$ up to $u=1/N_E$, since their products
+with their derivatives are respectively below and above the
+right side there. Continuing with positive constant barriers gives
+$v\asymp V_E$. For the difference of squares the damping is
+$2N_{E_2}\widetilde a^{(2)}/(v_1+v_2)\ge cN$, with superscript $(2)$ denoting
+the second path. The remaining terms are bounded by $CNd$ by
+smoothness of $q_\sg/E,a_\sg/E$ and \eqref{weights}.
+Consequently $|\Delta v^2|\le C\min(Nu,1)d$ and $|\Delta\log v|\le Cd$.
+
+For $e=v-B_D(z)$ we have
+\begin{equation}\label{ev}
+ e_u=-\frac{Ea_\sg}{\eps v}e+
+    \sg E\left[B_D'(z)+b-\frac{\lambda}{v}-\frac{J}{\eps^2v}\right].
+\end{equation}
+The damping on this half is at least $cN$ and the absolute source
+is bounded by
+$C(E+hN e^{-c_{\rm t}Nu})(1+(Nu)^{-1/2})$.
+Its convolution with $e^{-cNu}$ is bounded by
+$C(E/N+h e^{-c_{\rm t}Nu})$ for $c_{\rm t}<c/4$, by substituting $Nu$.
+The same bound for the difference holds with an extra factor $d$
+and $h$ replaced by one. Indeed the source difference satisfies
+this comparison by the log bound just proved. The two damping
+integrals $I_j$ over each common subinterval differ relatively
+by $Cd$, so
+\begin{equation}\label{expcomp}
+ |e^{-I_2}-e^{-I_1}|\le Cd\,e^{-\min(I_1,I_2)/2}
+\end{equation}
+by the mean value theorem and comparability. The initial contribution
+from $e(0)$ satisfies the exponential bound as well.
+
+\step{2}{Approach to the fold}
+On $1/2\le u\le1$ keep $v$ in a compact positive interval containing
+the range of $B_D$ in its interior. The source in \eqref{ev} is
+bounded by $CE$ since $R e^{-c_{\rm t}N/2}/\eps=o(1)$
+by \eqref{small}. The damping is at least
+$cN(1-u)$, and
+\begin{equation}\label{gaussbound}
+ E\int_0^u e^{-cN[(1-u)(u-s)+(u-s)^2/2]}\dd s
+            \le C\frac{\eps}{\rho+r}
+\end{equation}
+by using the linear and quadratic terms separately.
+Since $e(1/2)=O(\eps/E)$ and $\eps/(\rho+r)\le r$, continuation
+justifies the assumed interval. If $J_v=\sup|\Delta\log v|$ on
+this half, the damping changes relatively by $C(d+J_v)$ since
+$a_\sg/\rho$ is smooth and positive up to zero. The source changes
+by at most $CE(d+J_v)$. Thus \eqref{expcomp} with $d+J_v$ and
+\eqref{gaussbound} give $|\Delta e|\le C\eps(d+J_v)/(\rho+r)$.
+Including $\Delta B_D$ gives $J_v\le Cd+CrJ_v$, proving the log
+and error bounds. Finally by \eqref{acc},
+$\dot p=\sg\eps a_\sg e+\eps^2(\lambda-bv)+J$. Since
+$a_\sg=\st(\rho)$ this proves the acceleration estimate on the rise.
+
+\step{3}{Fall and return height}
+Let $P^0$ solve the second equation of \eqref{speeds} with the
+numerator reduced to $\eps q_\sg$. On $u\le1/2$ both
+$a_\sg-\sg b\eps$ and $q_\sg$ are at least $cE$.
+Integrating lower bounds for $P^0_u$ and $P^0 P^0_u$ gives
+$P^0\ge cW_E$. Throughout the piece both coefficients are at most
+$4E$ by \eqref{cubic}, $E\le1.05$ on the left, $E<2$ on the right
+and continuity. Thus $6W_E$ is a supersolution since
+\[
+ 6E^2+3rE/\sqrt u\ \ge\ 4E^2+4\eps E^2/(6W_E).
+\]
+For $u\ge1/2$, integrating $P^0_u\ge E(a_\sg-\sg b\eps)\ge-Eb\eps$
+preserves the lower bound up to a constant.
+
+Put $F=-\sg(\eps^2\lambda+J)$. While $P\ge P^0/2$, the difference
+$P-P^0$ has nonnegative damping $\eps E q_\sg/(P P^0)$ and source
+$EF/P$. We use
+\begin{equation}\label{Wint}
+ \begin{split}
+ \eps E^2\int_0^u W_E^{-1}\dd s
+  &=2\eps\log(1+\sqrt{N_Eu})\le CW_E(u),\\
+ \int_0^u E\Omega W_E^{-1}\dd s
+  &\le C[\eps\log(1+\sqrt{N_Eu})+E^2u]\le CW_E(u).
+ \end{split}
+\end{equation}
+The second bound follows from $E\asymp R$ and $E^2s\le W_E(s)$.
+The initial derivatives of the squared speeds have ratio
+$1+O(\eps/E+h)$. Hence the comparison starts at zero and
+$|P-P^0|\le C(\eps/E+h)W_E$ by \eqref{Wint}. Continuation gives
+$c W_E\le P\le7W_E$.
+
+For two inputs retain the nonnegative damping
+$\eps E_2 q_\sg^{(2)}/(P_1P_2)$ for $\Delta P$. Put
+$M_P=\sup_{u>0}|\Delta P|/W_E$, finite by the size estimates.
+The sum of absolute values of the remaining terms is bounded by
+\[
+ CE^2(1+\eps/W_E)(d_x+|\Delta D|)
+ +CE\frac{\eps^2+h\Omega}{W_E}(d_x+|\Delta D|+M_P)
+ +CE\frac{\Omega}{W_E}d_J.
+\]
+Integrating from a positive point and letting it tend to zero gives
+$M_P\le Cd+C(\eps/E+h)M_P$ by \eqref{Wint}. Absorption proves
+the log bound. Integrating $P_u-Ea_\sg$ now gives \eqref{equale}.
+In detail the $\eps q_\sg/P$ term costs $C\eps(1+\log N)$,
+the forcing costs $ChR^2$, and the remaining terms cost the
+first bound or less. For differences use the log bound for $1/P$
+in the same integrals and $\eps(1+\log N)\le CR^2$.
+Finally \eqref{acc} with $p=-P=\st(\omega)$ and
+$Q_D,\phi_D'=\st(R)$ gives $\dot p=\st(\Omega)$.
+\end{proof}
+
+\subsection{Closing both crossings}
+For the descent \eqref{equale} gives a small error in equal height.
+For the ascent the speed mismatch is concentrated on a voltage
+interval of size $r$ about zero. Define
+\[
+ I=\int_0^\infty e^{-2s^2}\dd s,\qquad
+ \mathcal B=(v_+(1)-v_-(1))/r .
+\]
+The dependence on the trial $\lambda$ can be extracted even for
+continuous forcing.
+\begin{lemma}\label{lem:seam}
+With the data of Lemma~\ref{lem:speeds},
+\begin{equation}\label{seam}
+ \begin{split}
+ \mathcal B&=4I(\lambda_{\rm c}-\lambda)+e_B,\qquad
+ |e_B|\le C(r+D_{\max}+h),\\
+ |\Delta e_B|&\le C[(r+D_{\max}+h)d_x+|\Delta D|+d_J].
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integration of \eqref{ev}, writing $\rho=E(1-u)$ inside integrals,
+gives
+\begin{equation}\label{seamint}
+ \begin{split}
+ v_\sg(1)-B_D(0)&=-B_D(\sg E)e^{-I_\sg(E)}
+     +\sg\int_0^E e^{-I_\sg(\rho)} F_\sg(\rho)\dd\rho,\\
+ I_\sg(\rho)&=\int_0^\rho\frac{\sg\phi_D'(\sg t)}{\eps v(t)}\dd t,
+ \qquad F_\sg=B_D'(\sg\rho)+b-\lambda/v-J/(\eps^2v).
+ \end{split}
+\end{equation}
+The arguments of $v,J$ inside the integrals designate the
+corresponding positions. By \eqref{boundspeed},
+$I_\sg\ge c\rho^2/\eps$ and its relative change at equal $u$ is
+bounded by $Cd$. The boundary term and the integral for
+$\rho\ge E/4$ are $\st(e^{-cN})$ by \eqref{expcomp}, decreasing
+$c$ if necessary. Indeed $1/V_E$ is integrable in $u$, and all
+other losses are polynomial in $1/r$.
+
+For $\rho\le E/4$ set $I_0=2\rho^2/\eps$ and
+$F_0=(1+2b)/4-2\lambda$. By $B_0(0)=1/2$,
+$B_0'(0)=(1-2b)/4$ and \eqref{boundspeed},
+\[
+ |I_\sg-I_0|\le C(D_{\max}+\rho+r)\rho^2/\eps,\qquad
+ |F_\sg-F_0|\le C(D_{\max}+\rho+r+h).
+\]
+For their differences the corresponding bounds are $C H\rho^2/\eps$
+and $CH$, where
+$H=(D_{\max}+\rho+r+h)d_x+|\Delta D|+d_J$.
+Indeed $\phi_D'(\sg t)/(\sg t)-2$ and $B_D(\sg t)-1/2$ are
+$O(D+t)$, with changes $O(t d_x+|\Delta D|)$ at equal fractional
+positions. The correction $v-B_D$ is $\st(r)$ here, and
+$|J|/\eps^2\le Ch$ with changes at most $Cd_J$.
+
+Subtract $F_0e^{-I_0}$ in the integral. For the kernel difference use
+\[
+ e^{-I_\sg}-e^{-I_0}
+   =-(I_\sg-I_0)\int_0^1 e^{-t I_\sg-(1-t)I_0}\dd t .
+\]
+The integral and its change divided by $d$ are bounded by
+$C e^{-c\rho^2/\eps}$ by \eqref{expcomp}. Including the factor
+$E$ from $\dd\rho$ when comparing at equal $u$, the error after
+integration has size $Cr(r+D_{\max}+h)$ and difference bounded by
+$Cr[(r+D_{\max}+h)d_x+|\Delta D|+d_J]$. This follows by the
+substitution $\rho/r$ in the Gaussian bounds. Extending the model
+integral to infinity costs an exponentially small tail with the same
+difference control. Each model integral is $r I F_0$, which gives
+\eqref{seam} upon subtraction of the two signs.
+\end{proof}
+
+
+With $e_\pm=e_P(1)$ on the two descending pieces, update the two
+trial parameters by
+\begin{equation}\label{update}
+ \begin{split}
+ \phi_D(-L_D(R_{i+1})e^{\vartheta_{\rm new}})
+   &=\phi_D(R_{i+1})+e_+-e_-,\\
+ \lambda_{\rm new}&=\lambda+\mathcal B/(4I).
+ \end{split}
+\end{equation}
+Subtract the unperturbed height and divide by $R_{i+1}^2$ in the
+first line. The inverse for $\vartheta_{\rm new}$ is smooth with bounded
+derivatives near zero, even down to $R_{i+1}=0$ by \eqref{BQ}. It
+vanishes for zero normalized error at every $D,R_{i+1}$. In the
+second line the leading term in $\lambda$ cancels. Thus by
+\eqref{equale}, \eqref{seam}, with
+$H_0=r+D_{\max}+h+(1+\log N)/N$,
+\[
+ \begin{split}
+ |\vartheta_{\rm new}|+|\lambda_{\rm new}-\lambda_{\rm c}|&\le CH_0,\\
+ |\Delta\vartheta_{\rm new}|+|\Delta\lambda_{\rm new}|
+       &\le C(H_0d_x+|\Delta D|+d_J).
+ \end{split}
+\]
+For small $h,D_{\max},\eps_0$ this is a contraction on
+\eqref{trials} at fixed data. Its fixed point satisfies both matches
+in \eqref{clock}. Since the excursions can be solved separately at
+prescribed $J$, the estimates are uniform over histories.
+
+\subsection{Comparing the resulting clocks}
+Joining the four pieces of each excursion via \eqref{clock}, we
+obtain a continuously differentiable path in time. Its
+velocity is piecewise continuously differentiable. By absorption in
+the preceding estimates, all the difference bounds of
+Lemma~\ref{lem:speeds} hold with
+\begin{equation}\label{delta}
+ \delta=\|\Delta\xi\|_\infty+|\Delta\sigma|+\|\Delta J\|_\Omega
+\end{equation}
+in place of $d$. In Sections~\ref{sec:response}--\ref{sec:lag}
+we use $\st$ with this $\delta$ until the forcing is determined.
+The identification of equal positions gives an increasing change of
+time $t_2=t_2(t_1)$ with derivative $\theta$ almost everywhere.
+By \eqref{clock}, \eqref{boundspeed},
+\begin{equation}\label{compareclock}
+ \theta\asymp1,\qquad |\theta-1|+|\Delta x|\le C\delta,\qquad
+ p=\st(\omega),\qquad \dot p=\st(\Omega).
+\end{equation}
+The assertion across the turns follows by integrating the time
+elements, whose singularities in $u$ are integrable. In fact on
+each excursion of duration $\mathcal P_i$,
+\begin{equation}\label{times}
+ \eps\mathcal P_i\asymp R,\qquad
+ \int_{\rm fall}\eps\dd t\le C\eps(1+\log N)/R,\qquad
+ \int_{\rm excursion}\omega\dd t\le CR .
+\end{equation}
+These follow from $\int_0^1 V_E^{-1}\dd u\asymp1$ and \eqref{Wint}.
+In particular the paths extend to $-\infty$.
+
+The weights are identical at corresponding positions and continuous
+in time through all joins. We have $\omega^2\le C\Omega$ and
+\begin{equation}\label{weightgrowth}
+ |(\log\omega)^{\displaystyle\cdot}|,\ 
+ |(\log\Omega)^{\displaystyle\cdot}|\le27
+ \quad\text{almost everywhere in either clock}.
+\end{equation}
+On the fall use $P\le7 W_E$ and
+$R^2 W_E/(E\omega)\le E+R/2\le3$.
+On the rise $c_{\rm t} N|\dot u|\le C c_{\rm t} R$. We can fix the upper
+and lower speed bounds in the barrier arguments first, then choose
+$c_{\rm t}$ small enough for both \eqref{ev} and \eqref{weightgrowth},
+and finally fix the acceleration bound. All constants can now be
+kept fixed on decreasing $h,D_{\max},\eps_0$.

@@ -1,0 +1,320 @@
+\section{From resting cells to large population oscillations}\label{sec:intro}
+
+A cell can return to rest after a large excursion. Can a population
+of such cells repeat the excursion periodically? In simulations of
+coupled excitable cells the size of a population oscillation can
+change sharply with the noise level \cite{TPVE,Zaks}. A jump in a
+recording could reflect a switch between attractors. Here we prove
+that the amplitude increases sharply as noise decreases along a
+single continuous branch of periodic states. Every orbit on this
+branch is unstable. Which attractors a time-dependent noise sweep
+would select remains open.
+
+A geometric mechanism for such growth is a \emph{canard}
+\cite[\S3]{KS}. In a planar system, hold the slow variable fixed
+and draw the equilibria of the fast variable as a curve. At a fold
+this curve turns back on itself. A canard approaches the fold along
+an attracting branch and then spends appreciable slow time near a
+repelling branch. A small parameter change can move the point where
+it leaves that branch by a large distance.
+
+In a noisy FitzHugh--Nagumo population the state is a joint
+probability law. What replaces repulsion of the scalar fast
+variable? Along part of each fixed-size excursion the law follows
+unstable fast equilibria. At one symmetric equilibrium with
+recovery frozen at zero, a common voltage shift can grow while
+a symmetric dilation of the voltage distribution decays.
+The width of the noise interval depends on how much of the spread
+in the slow variable survives the return to the fold. We compute
+its effect on the next passage and use it both to determine the
+width and to prove instability of the cycles.
+
+\subsection{Two time scales and one source of noise}
+The voltage $X$ and recovery variable $Y$ of a representative cell
+have joint law $\mu_t$. Individual cells experience independent noise and
+interact through the mean. The law evolves deterministically.
+Periodicity means $\mu_{t+\cP}=\mu_t$ for some $\cP>0$.
+Individual sample paths need not repeat.
+With $f(v)=v-v^3/3$ and $(x,y)=\E(X,Y)$, the equations are
+\begin{equation}\label{sde}
+\begin{split}
+ \dd X&=[f(X)-Y-K(X-x)]\dd t+\sqrt{2D}\dd B_t,\\
+ \dd Y&=\eps(X+a-bY)\dd t .
+\end{split}
+\end{equation}
+Here $B$ is a scalar Brownian motion, $K$ is the rate of coupling to
+the mean, $D$ the voltage diffusivity and $\eps$ the recovery rate.
+The offset $a$ sets the recovery drift at the origin and $b>0$
+controls its damping. We call the equation kinetic because the
+noise acts only on voltage and reaches recovery through the drift.
+Equivalently, in voltage and recovery coordinates $(v,w)$,
+\begin{equation}\label{fp}
+ \partial_t\mu=D\partial_{vv}\mu
+ -\partial_v[(f(v)-w-K(v-x))\mu]
+ -\eps\partial_w[(v+a-bw)\mu].
+\end{equation}
+This is the model of Lu\c con and Poquet
+\cite[(1.1), (1.5)]{LP2}. In their notation $t=\delta t_{\rm LP}$,
+$K=K_{\rm LP}/\delta$, $D=\sigma_{\rm LP}^2/\delta$, $\eps=1/c$.
+We keep $K$ fixed and let $\eps$ tend to zero.
+
+In slow time $\eps t$, the mean recovery has derivative $x+a-by$.
+For laws with finite third moment, as on the cycles below, the
+voltage mean evolves in the original time $t$ according to
+\begin{equation}\label{meanx}
+ \dot x=f(x)-y-x\Var X-\tfrac13\E(X-x)^3 .
+\end{equation}
+The voltage variance and third centered moment depend on the law.
+The mean equations therefore do not close in $x,y$. Even a good
+approximation to the mean drift can miss the difference between
+two nearby cycles.
+
+To locate the fold, set $\eps=0$. Each cell keeps its own recovery
+value. If that value is a common $y$ and the mean voltage is $x$,
+the stationary voltage density for $D>0$ is proportional to
+\begin{equation}\label{gibbs}
+ \exp\left(\frac{(Kx-y)v-(K-1)v^2/2-v^4/12}{D}\right).
+\end{equation}
+Requiring its mean to equal $x$ defines a curve $y=\Phi_D(x)$ on
+the voltage interval of interest. Put $\Phi_0=f$.
+Write $(\xf(D),\yf(D))$ for the minimum near $(-1,-2/3)$ and put
+\begin{equation}\label{af}
+ \begin{gathered}
+ \af(D)=b\yf(D)-\xf(D),\qquad a_0=\af(0)=1-2b/3,\\
+ \beta=\af'(0)=\frac{b-1/2}{K}+\frac1{K^2}.
+ \end{gathered}
+\end{equation}
+At $a=\af(D)$ the mean recovery drift vanishes at the fold.
+We take
+\begin{equation}\label{range}
+ K\ge128,\qquad \tfrac12-1/K<b<\tfrac12 .
+\end{equation}
+In particular $\beta>0$. For $a\ge a_0$ close to $a_0$ let
+$\Ds=\Ds(a)$ solve $\af(\Ds)=a$ near zero. Then
+$\Ds=(a-a_0)/\beta+O((a-a_0)^2)$.
+Section~\ref{sec:frozen} justifies these definitions.
+
+\subsection{The branch and the noise window}
+We measure the mean voltage from the fold by $z=x-\xf(D)$.
+For a cycle reaching $z=R$, the fast return in the $(x,y)$ plane
+is nearly horizontal. Its predicted landing point is $z=-L_D(R)$,
+the left point at the same height,
+\begin{equation}\label{equalheight}
+ \Phi_D(\xf(D)-L_D(R))=\Phi_D(\xf(D)+R),\qquad L_D(R)>0 .
+\end{equation}
+The rise from the left back through the fold is slow
+(Figure~\ref{fig:loop}). We stop short of the second fold. Such
+cycles are called canards without a head \cite[\S3.1]{KS}.
+
+We use the quadratic Wasserstein distance $\W$ between probability
+laws with finite second moments, the infimum of the root mean square
+distance over all couplings. A branch is continuous if the period is
+continuous and, starting at minimum $x$ and rescaling each period to
+one, the laws vary continuously in $\W$ uniformly in phase.
+Let $\cO$ denote the orbit, the set of laws in one period. We write
+$\osc x=\max x-\min x$, and $A\asymp B$ when $cB\le A\le CB$ for
+positive constants $c,C$.
+
+\begin{theorem}\label{thm:main}
+Fix $K,b$ satisfying \eqref{range} and $1<\Rm<2$.
+There exist $\eta,\eps_0>0$ and $M_0\ge1$ such that the following
+hold for $a_0\le a\le a_0+\eta$ and $0<\eps<\eps_0$. The cell
+with noise and coupling removed converges from every initial state
+to its unique equilibrium.
+Equation~\eqref{fp} has a continuous branch of periodic smooth
+probability densities parametrized by
+\[
+ R_{\min}=M_0\eps^{1/6}\le R\le\Rm,\quad
+ D=D_\eps(R),\quad \max x=\xf(D)+R .
+\]
+Only $D$ varies. Along this branch $\osc x$ increases strictly,
+$D_\eps$ decreases strictly and
+\begin{align}
+ D_\eps(R)-\Ds&\asymp\eps,\qquad \diam_{\W}\cO\asymp R,\label{size}\\
+ \osc x&=R+L_{\Ds}(R)+O(\eps|\log\eps|/R),\label{amp}\\
+ \frac{D_\eps(R_1)-D_\eps(R_2)}{R_2^2-R_1^2}
+ &\asymp\eps(\Ds+\eps) \qquad (R_1<R_2).\label{width}
+\end{align}
+These estimates are uniform in $a,\eps$ and the indicated radii.
+Every orbit on this branch is Lyapunov unstable in $\W$.
+\end{theorem}
+
+For instance, at $a=a_0$ and $\Rm=3/2$ the mean oscillation grows
+from $\sim2R_{\min}$ to a limit of $3(1+\sqrt5)/4>2$.
+The diffusivity changes by order $\eps^2$, even though it is of
+order $\eps$. For fixed $a>a_0$ in the theorem the limiting voltage
+law on the slow arcs has positive variance. The window then has order
+$\eps$. In the Brownian coefficient $\sqrt{2D}$ the uniform order is
+$\eps\sqrt{\Ds+\eps}$. Equation~\eqref{width} applies even to
+arbitrarily close cycles. We give its leading coefficient in
+Theorem~\ref{thm:sharp}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{figures/loop.pdf}
+ \caption{Limiting mean excursion at $\Ds=0$, $R=3/2$,
+ $b=127/256$. The stability labels refer to the sign of $f'(x)$
+ in the scalar voltage equation at fixed $y$.}\label{fig:loop}
+\end{figure}
+
+\subsection{Which equilibria does a collective canard follow?}
+The fast equation is \eqref{fp} at $\eps=0$. Since it preserves
+the entire recovery marginal, we test stability of fast equilibria
+among laws with that marginal. On the middle branch, a common
+voltage shift can drive the law away from equilibrium. Other
+perturbations can decay even with the same marginal
+(Section~\ref{sec:fiber-stability}). For $\eps>0$ we measure the
+effect of a shift by the distance to the entire orbit.
+
+\begin{theorem}\label{thm:fast}
+On the rising part of the branch in Theorem~\ref{thm:main}, fix
+$R>0$ and any closed interval of positive length interior to
+$(-L_{\Ds}(R),0)$ or $(0,R)$ in the $z$ coordinate.
+On this interval the time elapsed in slow time $\eps t$ has a
+positive finite limit as $\eps\to0$ at fixed $a$. The joint law
+is within $O(\sqrt{\eps D})$ in $\W$ of a fast equilibrium at the
+current $D$ with the \emph{same recovery marginal}. The estimate
+also holds with recovery concentrated at the current $y$.
+For either choice of recovery marginal, the equilibria are locally
+attracting on the left and unstable on the middle branch among laws
+with that marginal.
+
+On each such middle interval there is $c>0$ such that, for each
+sufficiently small $\eps$, translating the entry law by
+$(v,w)\mapsto(v+h,w)$ for arbitrarily small $h>0$ yields a solution
+of \eqref{fp} whose distance to $\cO$ grows by a factor of at least
+$\exp(c/\eps)$. We compare distances at entry and at the exit time
+of the unperturbed orbit.
+\end{theorem}
+
+For fixed $R>0$ we thus obtain a canard in the space of
+\emph{laws}. At $R_{\min}$ even the period in slow time tends to
+zero, as we show in \eqref{times}.
+Expansion on one arc alone would leave open what happens over a
+full return. The instability in
+Theorem~\ref{thm:main} means that some solutions starting arbitrarily
+close to $\cO$ leave a fixed neighborhood of it, at fixed parameters.
+We use \emph{canard explosion} here for the growth from vanishing
+to order-one amplitude on this branch of headless canards.
+The lower cutoff $R_{\min}$ comes from our estimates. Continuation
+to a Hopf point and passage to cycles with a head remain open.
+
+\subsection{Earlier results and the role of recovery}
+Acebr\'on, Bulsara and Rappel \cite[(30), \S III.B, Fig.~9(b)]{ABR}
+used a Hermite expansion to solve a joint density equation
+numerically. Their equation includes \eqref{fp} as a special case.
+At fixed coupling $K=5$ they plotted the amplitude of the mean
+voltage against voltage diffusivity. Their deterministic system in
+that plot already oscillates, and they describe a Hopf transition
+at loss of synchrony. For excitable cells, Touboul et al.\
+\cite[(1), Fig.~1]{TPVE} observed near-rest activity, synchrony
+and asynchronous firing at successive noise levels in a finite
+network. Both types of observation leave open how to follow
+unstable periodic laws of \eqref{fp} as $D$ varies.
+
+Zaks et al.\ \cite[\S\S II--IV]{Zaks} studied a canard transition
+on a chaotic attractor in a Gaussian approximation with five
+cumulants, including a slow recovery variance. They analyzed recovery
+noise in detail and also reported a direct transition from
+subthreshold oscillations to regular spiking with fast noise.
+Franovi\'c et al.\ \cite[(4) and subsequent reduction]{Franovic}
+used two noise sources and no linear damping in recovery.
+Hasegawa \cite[(3)--(8), (22)--(35)]{Hasegawa} included voltage
+noise, recovery damping and covariances within and between cells
+in a weak-noise Gaussian approximation for the response of finite
+networks to pulses.
+
+For Wilson--Cowan populations Touboul, Krupa and Desroches
+\cite[Corollary 1.3, Fig.~2.1(b)]{TKD} derived closed mean equations
+and continued noise-dependent canards numerically. They raised the
+problem for nonlocal equations of excitable populations in
+\cite[\S4]{TKD}. Other collective canards arise in adaptive rotators
+\cite[\S\S3--5]{Ciszak} and periodically forced networks of spiking
+neurons \cite[Results]{ADE}. Zhu, Kato and Nakao
+\cite[(2), (6)--(10)]{ZKN} studied synchronization with voltage
+noise and coupling in recovery. Their nonlinear Fokker--Planck
+equation describes a reduced phase density.
+
+For a diffusion with coupling and noise in both coordinates,
+Lu\c con and Poquet \cite[Theorems 2.3 and 2.5]{LP1}
+constructed an invariant manifold parametrized by the means.
+The slope change in the averaged cubic already appears in
+\cite[\S3.1, (3.5)--(3.6)]{LP1}.
+For \eqref{fp} itself they proved existence and local exponential
+attraction of a periodic law \cite[Theorem 1.4]{LP2}. They fix
+parameters for which the averaged system has a stable limit cycle
+and then take the intrinsic drift scale $\delta$ sufficiently small.
+Their attraction estimate assumes a uniform bound on the initial
+sixth moment. They also require the initial law to lie within
+$C_2\delta$ of the cycle of laws in their weighted distance
+\cite[(1.21)--(1.22), Definition 2.2]{LP2}.
+The unstable cycles in \cite[Fig.~2]{LP2} belong to the averaged
+system. We keep the coupling fixed and let recovery slow down.
+
+In our units, the first-order mean equations of
+\cite[(1.8)--(1.9)]{LP2} are
+\begin{equation}\label{averaged}
+ \dot x=(1-D/K)x-x^3/3-y,\qquad
+ \dot y=\eps(x+a-by).
+\end{equation}
+At the parameters of our periodic laws, this planar system has
+a different long-time behavior.
+
+\begin{corollary}\label{cor:contrast}
+Under the hypotheses of Theorem~\ref{thm:main}, for every
+$D=D_\eps(R)$ on that branch, all trajectories of \eqref{averaged}
+converge to its unique equilibrium.
+\end{corollary}
+The fold parameter for \eqref{averaged} has derivative $(b-1/2)/K$
+at zero. The extra $1/K^2$ in \eqref{af} reverses this sign in
+\eqref{range}. Section~\ref{sec:frozen} proves the corollary.
+Corollary~\ref{cor:contrast} concerns only \eqref{averaged}.
+A Gaussian approximation that retains both variances and the
+covariance as dynamic variables recovers the sign reversal and,
+formally, the leading width at $a=a_0$ (Section~\ref{sec:gaussian}).
+
+A planar canard family can have an exponentially narrow interior
+window \cite[Theorems 3.3(iii) and 3.5(iii)]{KS}. In \eqref{fp} the
+width is algebraic. The fast equation preserves the entire recovery
+marginal, so knowing $y$ alone does not determine the slow state.
+A reduction for infinite-dimensional fast equations with a
+finite-dimensional slow variable, as in
+\cite[Hypotheses 4.2--4.4 and Theorem 4.5]{ADVW}, would require
+further justification here.
+
+We prescribe successive voltage maxima and solve for the
+recovery drift needed on each excursion. At the fold, two populations
+with nearly identical means can have different recovery variances.
+At fixed diffusivity, repeating a larger excursion gives a smaller
+variance at the fold to leading order. We compute how much the
+recovery drift must change to compensate. In both the variance
+return \eqref{realreturn} and the drift correction \eqref{realmatch}
+we bound the \emph{difference} of the errors on two histories.
+This allows us to compare arbitrarily close cycles.
+For equal successive maxima we obtain \eqref{width}.
+For unequal maxima we solve the same relations backwards to find
+a solution approaching a cycle in the past and leaving it in forward
+time.
+
+\par\noindent\textbf{Organization.}
+Section~\ref{sec:frozen} proves convergence for one cell and for
+\eqref{averaged}, and locates the fold. Section~\ref{sec:passages}
+formulates the two estimates on successive excursions. We deduce Theorem~\ref{thm:main} and the
+width coefficient in Section~\ref{sec:window}, and prove
+Theorem~\ref{thm:fast} in Section~\ref{sec:repulsion}.
+Sections~\ref{sec:velocities}--\ref{sec:lag} construct the excursions
+by solving alternately for the mean and the centered law.
+Section~\ref{sec:matching} computes the correction at the fold.
+Appendix~\ref{sec:sign} determines the sign of the variance change.
+Appendix~\ref{sec:example} evaluates one limiting coefficient.
+
+\par\noindent\textbf{Conventions and notation.}
+Write $r=\sqrt\eps$, $\sigma=\sqrt D$, $k=K-1$. A dot refers to
+$t$, and $\|\cdot\|_p$ to $L^p$ in probability. We work with
+$\W$-continuous distributional probability solutions of \eqref{fp}.
+Constants may depend on $K,b,\Rm$ and, on interior arcs, on fixed
+positive margins from the ends and the fold. In constructing
+excursions we also allow dependence on the fixed lower bound
+$\kappa>0$ for $D/\eps$ in \eqref{box}.
+References to numbered results of papers listed with a preprint
+use the indicated preprint version.
