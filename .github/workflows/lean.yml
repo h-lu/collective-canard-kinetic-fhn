@@ -16,6 +16,7 @@ jobs:
       matrix:
         include:
           - config: formalization/comparator.json
+            metadata: formalization/formalization.yaml
             request: fhn020261227
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
@@ -25,4 +26,4 @@ jobs:
       request_id: ${{ matrix.request }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: ${{ format('{{"comparator_config_path":"{0}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config) }}
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}
