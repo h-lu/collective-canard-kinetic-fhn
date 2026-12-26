@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Probe.Question",
+  "solution_module": "Probe.Proof",
+  "theorem_names": ["KineticProbe.smoke"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

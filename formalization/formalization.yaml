@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: Collective canards in a kinetic FitzHugh–Nagumo population
+  description: The Lean development proves Theorems 1.1 and 1.2, Corollary 1.3, and
+    their joint realization by one common family. The four targets concern the nonlinear
+    kinetic Fokker–Planck periodic joint laws, collective canard branch, instability
+    in quadratic Wasserstein distance, and the specified convergence properties.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.AP
+  - math.PR
+  msc2020:
+  - 35Q84
+  - 34E17
+  - 35B35
+  - 60H10
+  - 34C25
+sources:
+- title: Collective canards in a kinetic FitzHugh–Nagumo population
+  id: https://github.com/h-lu/collective-canard-kinetic-fhn/blob/c5e7f56aa7fc29f4796099717432a3ce907fa5f8/collective-canards.pdf
+  type: paper
+  location: 46-page public edition, Theorems 1.1 and 1.2 and Corollary 1.3 on pages
+    3–5
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted mathematical formalization, source development and computational
+    verification.
+review:
+  status: Local proof verification completed
+  notes: 4 target declarations proved and checked by Lean checker, Con-Ron and NanoDa.
+    The proof declarations use only propext, Quot.sound and Classical.choice.
+alignment:
+  statements:
+  - source: KineticCanards.theorem_1_1
+    lean: KineticCanards.theorem_1_1
+    module: Solution
+    status: proved
+  - source: KineticCanards.theorem_1_2
+    lean: KineticCanards.theorem_1_2
+    module: Solution
+    status: proved
+  - source: KineticCanards.corollary_1_3
+    lean: KineticCanards.corollary_1_3
+    module: Solution
+    status: proved
+  - source: KineticCanards.joint
+    lean: KineticCanards.joint
+    module: Solution
+    status: proved

@@ -22,3 +22,17 @@ the noise selects an attracting oscillation.
 - [Reproducibility notes](reproduce/README.md) explain what each check covers.
 
 The manuscript contains a declaration of how OpenAI GPT-6.3 Astra was used.
+
+
+## Lean formalization
+
+[![Lean verification](https://github.com/h-lu/collective-canard-kinetic-fhn/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/collective-canard-kinetic-fhn/actions/workflows/lean.yml)
+
+**4/4 main targets proved.** Four main targets for collective canards in the nonlinear kinetic FitzHugh–Nagumo equation. The exact proof declarations have been checked locally using Lean checker, Con-Ron and NanoDa, with only the three standard Lean axioms.
+
+- [Lean source and reproduction guide](formalization/README.md)
+- [Exact proof-source manifest](formalization/PROOF-SOURCES.sha256)
+- [Formalization metadata](formalization/formalization.yaml)
+- [Continuous integration](https://github.com/h-lu/collective-canard-kinetic-fhn/actions/workflows/lean.yml)
+
+Original Lean source is released under Apache-2.0; the original paper and other assets retain their existing terms.

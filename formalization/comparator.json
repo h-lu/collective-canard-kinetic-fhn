@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KineticCanards.theorem_1_1",
+    "KineticCanards.theorem_1_2",
+    "KineticCanards.corollary_1_3",
+    "KineticCanards.joint"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
